@@ -81,7 +81,7 @@
   .stock-opt.active .stock-dot { opacity: 1 !important; }
 </style>
 <link rel="stylesheet" href="store.css?v=20261012-audit2" />
-</head>
+<link rel="stylesheet" href="v3.css?v=20261012-v3"></head>
 <body class="admin-page bg-cream text-ink">
 
 <!-- TOP BAR -->
@@ -114,13 +114,14 @@
       </button>
       <button id="publishBtn" class="bg-gold hover:bg-gold-light text-ink font-extrabold px-5 py-2 rounded-full text-[13px] flex items-center gap-1.5" title="نشر مباشر على الموقع">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-        نشر على الموقع
+        نشر المتجر
       </button>
     </div>
   </div>
 </header>
 
-<main class="max-w-7xl mx-auto px-6 py-8">
+<main id="retailAdmin" class="max-w-7xl mx-auto px-6 py-8">
+<nav class="admin-section-nav" aria-label="أقسام لوحة التحكم"><a href="#retailAdmin">منتجات المتجر</a><a href="#collectionsAdmin">المجموعات</a><a href="#smartAdmin">قائمة الأسعار المستقلة</a></nav>
 
   <!-- Filters / categories -->
   <div class="flex flex-wrap items-center gap-3 mb-5">
@@ -177,7 +178,7 @@
 
 <details class="quick-entry"><summary>تعبئة سريعة — الأسعار والتوفر</summary>
 <p>عدّل الأسعار والمخزون ثم احفظ. المدخلات تظل محفوظة أثناء التنقل بين الأقسام والبحث، حتى تغلق الصفحة. كل لون له صف مستقل. اضغط اسم المنتج لتعديل الصور والمجموعات.</p>
-<div class="quick-toolbar"><select id="quickCategory" aria-label="قسم التعبئة"><option value="all">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option><option value="acc">إكسسوارات</option></select><input id="quickSearch" type="search" placeholder="ابحث في التعبئة السريعة"/><button id="quickSave" type="button">حفظ التعبئة في المسودة</button><a href="dealer-list.html" target="_blank">عرض ليستة التجار المنشورة ←</a></div>
+<div class="quick-toolbar"><select id="quickCategory" aria-label="قسم التعبئة"><option value="all">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option><option value="acc">إكسسوارات</option></select><input id="quickSearch" type="search" placeholder="ابحث في التعبئة السريعة"/><button id="quickSave" type="button">حفظ التعبئة في المسودة</button><a href="smart-list/" target="_blank">عرض قائمة الأسعار المستقلة ←</a></div>
 <div class="quick-scroll"><table><thead><tr><th>المنتج / اللون</th><th>السعر الحالي</th><th>قبل الخصم</th><th>التوفر</th><th>الكمية</th></tr></thead><tbody id="quickRows"></tbody></table></div>
 </details>
 <section id="collectionsAdmin" class="mt-8 bg-white rounded-2xl p-5 border border-black/5">
@@ -194,6 +195,13 @@
     </ol>
   </details>
 
+<section id="smartAdmin" class="admin-smart-panel">
+<h2>قائمة التجار — Dealer Price List</h2><p>قائمة مستقلة تماماً عن منتجات وأسعار المتجر. العناصر المؤرشفة لا تظهر للجمهور.</p>
+<div class="smart-toolbar"><button id="smartAdd">إضافة منتج للقائمة</button><button id="smartSave">حفظ المسودة</button><a id="smartPreview" href="smart-list/?preview=1" target="_blank" rel="noopener">معاينة المسودة</a><button id="smartPublish">نشر قائمة الأسعار فقط</button></div>
+<p id="smartAdminStatus" role="status" aria-live="polite"></p>
+<div class="smart-controls"><input id="smartAdminSearch" type="search" placeholder="بحث في قائمة الأسعار" aria-label="بحث في قائمة الأسعار"><select id="smartAdminKind" aria-label="تصفية قائمة الأسعار"><option value="">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option><option value="archived">المؤرشف</option></select></div>
+<datalist id="smartBrands"></datalist><div id="smartEditors"></div>
+<div class="smart-toolbar"><a href="smart-list/" target="_blank" rel="noopener">عرض المنشور</a><button id="smartLink">نسخ رابط القائمة</button><a id="smartAdminShare" target="_blank" rel="noopener">مشاركة الرابط</a><button id="smartDownload">تنزيل نسخة احتياطية</button><button id="smartReload">تحميل المنشور</button></div><p class="muted">الرابط متاح لمن يملكه، وليس محمياً بكلمة مرور. يلزم إذن كتابة على GitHub للنشر. يمكن الرجوع لإصدار سابق من سجل ملف القائمة في GitHub.</p></section>
 </main>
 
 <!-- =========================== EDIT MODAL =========================== -->
@@ -321,7 +329,7 @@
 <label>SKU<input id="m_sku" type="text" class="w-full border rounded-lg p-2" /></label>
 <label>المخزون (اختياري)<input id="m_stock" type="number" min="0" step="1" class="w-full border rounded-lg p-2" /></label>
 <label>حالة النشر<select id="m_status" class="w-full border rounded-lg p-2"><option value="published">منشور</option><option value="draft">مسودة</option><option value="archived">مؤرشف</option></select></label>
-</div><label>ملاحظة لليستة التجار (علبة / ضمان / شريحة)<input id="m_dealerNote" class="w-full border rounded-lg p-2"/></label><div id="m_collections" class="my-4"></div><div class="text-[11px] text-black/45 mb-2">لو نفس الموبايل بألوان مختلفة وكل لون له سعر — ضيفهم هنا. العميل يقدر يختار اللون من صفحة المنتج ويشوف السعر بيتغيّر.</div>
+</div><label>ملاحظة إضافية للمنتج (علبة / ضمان / شريحة)<input id="m_dealerNote" class="w-full border rounded-lg p-2"/></label><div id="m_collections" class="my-4"></div><div class="text-[11px] text-black/45 mb-2">لو نفس الموبايل بألوان مختلفة وكل لون له سعر — ضيفهم هنا. العميل يقدر يختار اللون من صفحة المنتج ويشوف السعر بيتغيّر.</div>
         <p class="text-xs my-2">إضافة لون جاهز (يبدأ غير متوفر، وله صور مستقلة). لأي لون آخر استخدم «ضيف لون».</p><div id="m_quickColors" class="quick-colors"></div><div id="m_variants" class="space-y-2"></div>
       </div>
     </div>
@@ -399,7 +407,7 @@
 
 <script src="products.js?v=10"></script>
 <script src="catalog.js?v=20261012-audit2"></script>
-<script src="admin.js?v=20261012-audit2"></script>
+<script src="admin.js?v=20261012-v3"></script>
 
-</body>
+<script src="smart-list-core.js?v=20261012-v3"></script><script src="smart-list-admin.js?v=20261012-v3"></script></body>
 </html>

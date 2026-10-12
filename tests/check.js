@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 let scripts=0,links=0;
-for(const name of fs.readdirSync('.')) {
+for(const name of [...fs.readdirSync('.'), 'smart-list/index.html']) {
  if(name.endsWith('.js')){new vm.Script(fs.readFileSync(name,'utf8'),{filename:name});scripts++;}
  if(!name.endsWith('.html'))continue;
  const html=fs.readFileSync(name,'utf8');
@@ -10,7 +10,7 @@ for(const name of fs.readdirSync('.')) {
  }
  for(const match of html.matchAll(/(?:src|href)="([^"#?]+)(?:[?#][^"]*)?"/g)){
   const url=match[1];if(/^(https?:|tel:|data:|mailto:|\$)/.test(url)||url.includes('${'))continue;
-  if(!fs.existsSync(path.join('.',url)))throw new Error(`${name}: missing local asset ${url}`);links++;
+  if(!fs.existsSync(path.resolve(path.dirname(name),url)))throw new Error(`${name}: missing local asset ${url}`);links++;
  }
 }
 console.log(`PASS: ${scripts} JavaScript blocks parsed; ${links} local asset/link references exist.`);

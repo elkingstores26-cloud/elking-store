@@ -1,0 +1,546 @@
+[
+  {
+    "page": "index.html",
+    "target": 320,
+    "grid": "139.334px 139.334px",
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "page": "index.html",
+    "target": 360,
+    "grid": "159.168px 159.168px",
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "page": "index.html",
+    "target": 375,
+    "grid": "166.606px 166.606px",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "page": "index.html",
+    "target": 390,
+    "grid": "174.044px 174.044px",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "page": "index.html",
+    "target": 430,
+    "grid": "194.292px 194.292px",
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "page": "index.html",
+    "target": 768,
+    "grid": "229.533px 229.533px 229.533px",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "page": "index.html",
+    "target": 1024,
+    "grid": "314.656px 314.656px 314.656px",
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "page": "index.html",
+    "target": 1440,
+    "grid": "386.667px 386.667px 386.667px",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "page": "shop.html",
+    "target": 320,
+    "grid": "139.334px 139.334px",
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "page": "shop.html",
+    "target": 360,
+    "grid": "159.168px 159.168px",
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "page": "shop.html",
+    "target": 375,
+    "grid": "166.606px 166.606px",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "page": "shop.html",
+    "target": 390,
+    "grid": "174.044px 174.044px",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "page": "shop.html",
+    "target": 430,
+    "grid": "194.292px 194.292px",
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "page": "shop.html",
+    "target": 768,
+    "grid": "229.533px 229.533px 229.533px",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "page": "shop.html",
+    "target": 1024,
+    "grid": "314.656px 314.656px 314.656px",
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "page": "shop.html",
+    "target": 1440,
+    "grid": "285.996px 286.002px 286.002px 286.002px",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "page": "new.html",
+    "target": 320,
+    "grid": "139.334px 139.334px",
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "page": "new.html",
+    "target": 360,
+    "grid": "159.168px 159.168px",
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "page": "new.html",
+    "target": 375,
+    "grid": "166.606px 166.606px",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "page": "new.html",
+    "target": 390,
+    "grid": "174.044px 174.044px",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "page": "new.html",
+    "target": 430,
+    "grid": "194.292px 194.292px",
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "page": "new.html",
+    "target": 768,
+    "grid": "229.533px 229.533px 229.533px",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "page": "new.html",
+    "target": 1024,
+    "grid": "314.656px 314.656px 314.656px",
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "page": "new.html",
+    "target": 1440,
+    "grid": "285.996px 286.002px 286.002px 286.002px",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "page": "used.html",
+    "target": 320,
+    "grid": "139.334px 139.334px",
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "page": "used.html",
+    "target": 360,
+    "grid": "159.168px 159.168px",
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "page": "used.html",
+    "target": 375,
+    "grid": "166.606px 166.606px",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "page": "used.html",
+    "target": 390,
+    "grid": "174.044px 174.044px",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "page": "used.html",
+    "target": 430,
+    "grid": "194.292px 194.292px",
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "page": "used.html",
+    "target": 768,
+    "grid": "229.533px 229.533px 229.533px",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "page": "used.html",
+    "target": 1024,
+    "grid": "314.656px 314.656px 314.656px",
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "page": "used.html",
+    "target": 1440,
+    "grid": "285.996px 286.002px 286.002px 286.002px",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "page": "accessories.html",
+    "target": 320,
+    "grid": "139.334px 139.334px",
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "page": "accessories.html",
+    "target": 360,
+    "grid": "159.168px 159.168px",
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "page": "accessories.html",
+    "target": 375,
+    "grid": "166.606px 166.606px",
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "page": "accessories.html",
+    "target": 390,
+    "grid": "174.044px 174.044px",
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "page": "accessories.html",
+    "target": 430,
+    "grid": "194.292px 194.292px",
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "page": "accessories.html",
+    "target": 768,
+    "grid": "229.533px 229.533px 229.533px",
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "page": "accessories.html",
+    "target": 1024,
+    "grid": "314.656px 314.656px 314.656px",
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "page": "accessories.html",
+    "target": 1440,
+    "grid": "285.996px 285.996px 285.996px 285.996px",
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "page": "product.html?id=499",
+    "target": 320,
+    "grid": null,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "page": "product.html?id=499",
+    "target": 360,
+    "grid": null,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "page": "product.html?id=499",
+    "target": 375,
+    "grid": null,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "page": "product.html?id=499",
+    "target": 390,
+    "grid": null,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "page": "product.html?id=499",
+    "target": 430,
+    "grid": null,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "page": "product.html?id=499",
+    "target": 768,
+    "grid": null,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "page": "product.html?id=499",
+    "target": 1024,
+    "grid": null,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "page": "product.html?id=499",
+    "target": 1440,
+    "grid": null,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "page": "collections.html",
+    "target": 320,
+    "grid": null,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "page": "collections.html",
+    "target": 360,
+    "grid": null,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "page": "collections.html",
+    "target": 375,
+    "grid": null,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "page": "collections.html",
+    "target": 390,
+    "grid": null,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "page": "collections.html",
+    "target": 430,
+    "grid": null,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "page": "collections.html",
+    "target": 768,
+    "grid": null,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "page": "collections.html",
+    "target": 1024,
+    "grid": null,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "page": "collections.html",
+    "target": 1440,
+    "grid": null,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "page": "smart-list/",
+    "target": 320,
+    "grid": null,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "page": "smart-list/",
+    "target": 360,
+    "grid": null,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "page": "smart-list/",
+    "target": 375,
+    "grid": null,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "page": "smart-list/",
+    "target": 390,
+    "grid": null,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "page": "smart-list/",
+    "target": 430,
+    "grid": null,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "page": "smart-list/",
+    "target": 768,
+    "grid": null,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "page": "smart-list/",
+    "target": 1024,
+    "grid": null,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "page": "smart-list/",
+    "target": 1440,
+    "grid": null,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "page": "fixture/admin.html",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "page": "fixture/admin.html",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "page": "fixture/admin.html",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "page": "fixture/admin.html",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "page": "fixture/admin.html",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "page": "fixture/admin.html",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "page": "fixture/admin.html",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "page": "fixture/admin.html",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "page": "fixture/smart-list/",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "page": "fixture/smart-list/",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "page": "fixture/smart-list/",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "page": "fixture/smart-list/",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "page": "fixture/smart-list/",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "page": "fixture/smart-list/",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "page": "fixture/smart-list/",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "page": "fixture/smart-list/",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  }
+]

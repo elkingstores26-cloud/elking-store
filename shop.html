@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>تسوق المنتجات — الكينج ستور</title>
+<meta name="description" content="تصفح موبايلات جديدة ومستعملة وإكسسوارات الكينج ستور. اختر اللون والسعة وتواصل معنا لتأكيد السعر والتوفر في ٦ أكتوبر." />
+<meta name="theme-color" content="#0A0A0A" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://elking-store.com/shop.html" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:site_name" content="الكينج ستور" />
+<meta property="og:title" content="تسوق المنتجات — الكينج ستور" />
+<meta property="og:description" content="تصفح موبايلات جديدة ومستعملة وإكسسوارات الكينج ستور. اختر اللون والسعة وتواصل معنا لتأكيد السعر والتوفر في ٦ أكتوبر." />
+<meta property="og:image" content="https://elking-store.com/elking-logo.png" />
+<meta property="og:url" content="https://elking-store.com/shop.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="تسوق المنتجات — الكينج ستور" />
+<meta name="twitter:image" content="https://elking-store.com/elking-logo.png" />
+<link rel="icon" type="image/png" href="elking-logo.png" />
+<link rel="apple-touch-icon" href="elking-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+
+<link rel="stylesheet" href="store.css?v=20261012-audit2" />
+<link rel="stylesheet" href="v3.css?v=20261012-v3">
+</head>
+<body class="store-v3 catalog-page" data-category="">
+<div id="layout-header">
+</div>
+<main id="main" class="store-main">
+<div class="page-heading">
+<p class="eyebrow">اختياراتك تبدأ هنا</p>
+<h1>تسوق المنتجات</h1>
+<p class="muted">قارن الأسعار، اختر اللون والسعة، وتواصل معنا للطلب.</p>
+</div>
+<div class="catalog-toolbar">
+<input id="catalogSearch" type="search" aria-label="ابحث في المنتجات" placeholder="ابحث بالاسم، الماركة أو السعة…">
+<div>
+<button id="filterOpen" aria-haspopup="dialog">تصفية ☷</button>
+<select id="catalogSort" aria-label="ترتيب المنتجات">
+<option value="default">ترتيب المتجر</option>
+<option value="low">الأقل سعراً</option>
+<option value="high">الأعلى سعراً</option>
+<option value="az">الاسم</option>
+</select>
+</div>
+</div>
+<div class="catalog-meta">
+<p id="catalogCount" role="status">
+</p>
+<p id="activeFilters">
+</p>
+</div>
+<div id="catalogGrid" class="product-grid">
+</div>
+<div id="catalogEmpty" class="empty-state" hidden>
+<h2>لم نجد منتجات مطابقة</h2>
+<p>جرّب اسماً أقصر أو امسح الفلاتر للبدء من جديد.</p>
+<button id="emptyReset">مسح البحث والفلاتر</button>
+</div>
+</main>
+<dialog id="filterSheet" class="king-dialog filter-sheet" aria-labelledby="filterTitle">
+<form id="filterForm">
+<div class="sheet-heading">
+<h2 id="filterTitle">تصفية المنتجات</h2>
+<button type="button" id="filterClose" aria-label="إغلاق الفلاتر">×</button>
+</div>
+<div class="filter-fields">
+<label>الماركة<select id="filterBrand">
+</select>
+</label>
+<label>القسم<select id="filterCategory">
+<option value="">كل الأقسام</option>
+<option value="new">جديد</option>
+<option value="used">مستعمل</option>
+<option value="acc">إكسسوارات</option>
+</select>
+</label>
+<label>السعة<select id="filterStorage">
+</select>
+</label>
+<label>الحالة<select id="filterCondition">
+</select>
+</label>
+<div class="price-range">
+<label>السعر من<input id="filterMin" inputmode="decimal" placeholder="ج.م">
+</label>
+<label>إلى<input id="filterMax" inputmode="decimal" placeholder="ج.م">
+</label>
+</div>
+<label class="check-label">
+<input type="checkbox" id="filterAvailable"> المتوفر فقط حسب الكتالوج</label>
+<p id="filterError" role="alert">
+</p>
+</div>
+<div class="sheet-actions">
+<button type="button" id="filterReset">مسح الفلاتر</button>
+<button type="submit" class="primary">عرض النتائج</button>
+</div>
+</form>
+</dialog>
+<div id="layout-footer">
+</div>
+<script src="products.js">
+</script>
+<script src="catalog.js?v=20261012-v3">
+</script>
+<script src="card.js?v=20261012-v3">
+</script>
+<script src="layout.js?v=20261012-v3" data-active="">
+</script>
+<script src="discovery-core.js?v=20261012-v3">
+</script>
+<script src="discovery.js?v=20261012-v3">
+</script>
+</body>
+</html>

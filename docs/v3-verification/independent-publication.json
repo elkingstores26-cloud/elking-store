@@ -1,0 +1,27 @@
+{
+  "files": [
+    "products.js",
+    "smart-list-data.json"
+  ],
+  "catalog": "window.ELKING_PRODUCTS = [{\"id\": 1, \"cat\": \"new\", \"name\": \"QA baseline phone\", \"brand\": \"King\", \"price\": \"60000\", \"originalPrice\": \"65000\", \"color\": \"Black\", \"colorHex\": \"#111111\", \"stock\": 3, \"sku\": \"BLACK\", \"imgs\": [\"images/products/p237_0_47n7em.jpg\"], \"img\": \"images/products/p237_0_47n7em.jpg\", \"variants\": []}];\nwindow.ELKING_COLLECTIONS = [];\nwindow.ELKING_BRAND = {\"whatsapp\":\"201017955559\"};\n",
+  "smartList": {
+    "version": 1,
+    "publishedAt": "2026-10-12T19:30:46.820Z",
+    "items": [
+      {
+        "id": "9000e051-0f63-4cbb-9246-2e0d2f291ec7",
+        "name": "QA Independent Phone",
+        "brand": "QA",
+        "kind": "new",
+        "storage": "512",
+        "color": "Gold",
+        "price": "12345",
+        "condition": "",
+        "notes": "",
+        "section": "QA Featured",
+        "availability": "available",
+        "archived": false
+      }
+    ]
+  }
+}

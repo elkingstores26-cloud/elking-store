@@ -1,0 +1,4 @@
+(function(root){const C=typeof module==='object'?require('./catalog'):root.KingCatalog;
+function filter(products,f={}){const words=(f.q||'').trim().toLowerCase().split(/\s+/).filter(Boolean);return products.filter(p=>C.visible(p)&&(!f.category||p.cat===f.category)&&(!f.brand||p.brand===f.brand)&&words.every(w=>[p.name,p.brand,p.cat==='new'?'جديد':p.cat==='used'?'مستعمل':'إكسسوارات',...C.options(p).map(o=>[o.view.storage,o.view.color,o.view.condition].join(' '))].join(' ').toLowerCase().includes(w))&&C.options(p).some(o=>{const v=o.view,price=C.price(v).current;return (!f.storage||v.storage===f.storage)&&(!f.condition||v.condition===f.condition)&&(!f.available||((v.inStock===true||C.number(v.stock)!==null)&&C.available(v)))&&(f.min==null||(price!==null&&price>=f.min))&&(f.max==null||(price!==null&&price<=f.max));}));}
+const api={filter};if(typeof module==='object')module.exports=api;else root.KingDiscovery=api;
+})(typeof window==='object'?window:this);

@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parent.parent
 image=next((ROOT/'images/products').glob('*')).relative_to(ROOT).as_posix()
 products=[dict(id=1,cat='new',name='QA baseline phone',brand='King',price='60000',originalPrice='65000',color='Black',colorHex='#111111',stock=3,sku='BLACK',imgs=[image],img=image,variants=[])]
 source=('window.ELKING_PRODUCTS = '+json.dumps(products)+';\nwindow.ELKING_COLLECTIONS = [];\nwindow.ELKING_BRAND = {"whatsapp":"201017955559"};\n').encode()
-files={'products.js':source}
+files={'products.js':source,'smart-list-data.json':(ROOT/'smart-list-data.json').read_bytes()}
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*a,**kw):super().__init__(*a,directory=str(ROOT),**kw)
  def send(self,data,status=200,ctype='application/json'):
@@ -26,9 +26,9 @@ class Handler(SimpleHTTPRequestHandler):
    file=unquote(url.split('/contents/',1)[1]);data=files.get(file)
    if data is None:return self.send(b'{"message":"Not Found"}',404)
    return self.send(json.dumps({'sha':hashlib.sha1(data).hexdigest(),'content':base64.b64encode(data).decode()}).encode())
-  if url=='/admin.js':return self.send((ROOT/'admin.js').read_bytes().replace(b'https://api.github.com',f'http://127.0.0.1:{PORT}/mock-github'.encode()),ctype='text/javascript')
+  if url in ['/admin.js','/smart-list-core.js']:return self.send((ROOT/url.lstrip('/')).read_bytes().replace(b'https://api.github.com',f'http://127.0.0.1:{PORT}/mock-github'.encode()),ctype='text/javascript')
   if url.lstrip('/') in files:return self.send(files[url.lstrip('/')],ctype='text/javascript' if url.endswith('.js') else 'image/jpeg')
-  if url=='/fixture-status':return self.send(json.dumps({'files':list(files),'catalog':files['products.js'].decode()}).encode())
+  if url=='/fixture-status':return self.send(json.dumps({'files':list(files),'catalog':files['products.js'].decode(),'smartList':json.loads(files['smart-list-data.json'])}).encode())
   return super().do_GET()
  def do_PUT(self):
   if not self.path.startswith('/mock-github/repos/test/king/contents/'):return self.send(b'{}',403)

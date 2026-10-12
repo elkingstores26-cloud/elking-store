@@ -883,7 +883,7 @@
     if (!s.repo || !s.token) { showStatus(false, 'املا الـ Repo والـ Token'); return; }
     if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(s.repo)){showStatus(false,'اسم المستودع غير صالح');return;}
     try {saveSettings(s);} catch(error){showStatus(false,'تعذّر حفظ الإعدادات: '+error.message);return;}
-    showStatus(true, '✅ اتحفظ. تقدر تستخدم زرار "نشر على الموقع" دلوقتي.');
+    showStatus(true, 'تم حفظ الإعدادات. ستُتحقق صلاحية الكتابة عند النشر.');
     setTimeout(closeSettings, 1200);
   });
 
@@ -900,7 +900,8 @@
       const r = await fetch(url, { headers: { 'Authorization': 'Bearer ' + s.token, 'Accept': 'application/vnd.github+json' } });
       if (!r.ok) throw new Error(r.status + ' ' + r.statusText);
       const j = await r.json();
-      showStatus(true, `✅ شغّال — ${j.full_name} · ${j.default_branch}`);
+      if(j.permissions?.push===false)showStatus(false, 'الاتصال يعمل للقراءة فقط. يلزم إذن كتابة على المستودع و Contents: Read and write للنشر.');
+      else showStatus(true, `تم التحقق من القراءة — ${j.full_name}. لا يُثبت هذا الاختبار صلاحية النشر.`);
     } catch (e) {
       showStatus(false, '❌ فشل: ' + e.message);
     }

@@ -9,6 +9,7 @@
     return;
   }
   const labels={new:'جديد',used:'مستعمل',acc:'إكسسوارات'}, links={new:'new.html',used:'used.html',acc:'accessories.html'};
+  document.body.dataset.active=p.cat;
   document.title=p.name+' — الكينج ستور';
   for (const id of ['name','nameCrumb']) $(id).textContent=p.name;
   $('brand').textContent=p.brand || '';
@@ -25,7 +26,8 @@
   zoom.addEventListener('click',ev=>{if(ev.target===zoom)zoom.close();});
   hero.tabIndex=0;hero.setAttribute('role','button');hero.setAttribute('aria-label','تكبير صورة المنتج');
   function enlarge(){if(gallery.length){zoom.querySelector('img').src=gallery[active];zoom.querySelector('img').alt=hero.alt;zoom.showModal();}}
-  hero.onclick=enlarge;hero.onkeydown=ev=>{if(ev.key==='Enter' || ev.key===' '){ev.preventDefault();enlarge();}};
+  let swipeUntil=0;
+  hero.onclick=()=>{if(Date.now()>swipeUntil)enlarge();};hero.onkeydown=ev=>{if(ev.key==='Enter' || ev.key===' '){ev.preventDefault();enlarge();}};
   hero.onerror=()=>{hero.onerror=null;hero.src='elking-logo.png';counter.textContent='تعذّر تحميل الصورة';};
   function setImage(index) {
     active=gallery.length ? (index+gallery.length)%gallery.length : 0;
@@ -45,11 +47,12 @@
   $('prevImg').setAttribute('aria-label','الصورة السابقة');$('nextImg').setAttribute('aria-label','الصورة التالية');
   let touch=null;
   hero.addEventListener('touchstart',ev=>{touch={x:ev.touches[0].clientX,y:ev.touches[0].clientY};},{passive:true});
-  hero.addEventListener('touchend',ev=>{if(!touch)return;const dx=ev.changedTouches[0].clientX-touch.x,dy=ev.changedTouches[0].clientY-touch.y;if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy))setImage(active+(dx>0?1:-1));touch=null;},{passive:true});
+  hero.addEventListener('touchend',ev=>{if(!touch)return;const dx=ev.changedTouches[0].clientX-touch.x,dy=ev.changedTouches[0].clientY-touch.y;if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)){swipeUntil=Date.now()+400;setImage(active+(dx>0?1:-1));}touch=null;},{passive:true});
   hero.addEventListener('touchcancel',()=>{touch=null;});
   document.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;if(ev.key==='ArrowLeft')setImage(active+1);if(ev.key==='ArrowRight')setImage(active-1);});
   const sku=document.createElement('p');sku.id='skuLine';$('storage').after(sku);
   const ld=document.createElement('script');ld.type='application/ld+json';document.head.append(ld);
+  const sticky=document.createElement('div');sticky.className='product-contact-bar';sticky.innerHTML='<div><small>الاختيار الحالي</small><b id=stickyPrice></b></div><a id=stickyWa>استفسر واطلب ↗</a>';document.body.append(sticky);
   function apply() {
     const v=selected.view, info=C.price(v), available=C.available(v);
     $('storage').textContent=[v.storage,v.color].filter(Boolean).join(' · ');
@@ -60,11 +63,14 @@
     $('discountBadge').classList.toggle('hidden',!info.discount);$('discountBadge').textContent=`خصم ${info.discount}٪`;
     $('savings').classList.toggle('hidden',!info.savings);$('savings').textContent=`وفّرت ${C.format(info.savings)} ج.م`;
     $('stockBanner').classList.remove('hidden');$('stockBanner').textContent=available ? `متوفر${C.number(v.stock)!==null?' · '+v.stock+' قطعة':''}` : 'غير متوفر حالياً — تواصل معنا لمعرفة موعد التوفر';
+    const url=new URL(location.href);if(selected.key==='base')url.searchParams.delete('variant');else url.searchParams.set('variant',selected.key);history.replaceState(null,'',url);
+    if(p.cat==='used'){$('batteryV').textContent=v.battery||'—';$('conditionV').textContent=v.condition||'—';}
     const wa=$('waBtn');wa.textContent=available?'اطلب هذا الاختيار على واتساب':'بلّغني لما يتوفر';
-    wa.href='https://wa.me/'+(window.ELKING_BRAND?.whatsapp || '201017955559')+'?text='+encodeURIComponent([available?'السلام عليكم، عايز':'بلغني عند توفر',p.name,v.color,v.storage,v.sku,info.current!==null?C.format(info.current)+' ج.م':''].filter(Boolean).join(' · '));
+    wa.href='https://wa.me/'+(window.ELKING_BRAND?.whatsapp || '201017955559')+'?text='+encodeURIComponent([available?'السلام عليكم، عايز':'بلغني عند توفر',p.name,v.color,v.storage,v.sku,info.current!==null?C.format(info.current)+' ج.م':'',url.href].filter(Boolean).join(' · '));
     $('variantList').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===selected.key)));
     rebuildGallery();
-    const url=new URL(location.href);if(selected.key==='base')url.searchParams.delete('variant');else url.searchParams.set('variant',selected.key);history.replaceState(null,'',url);
+    $('stickyPrice').textContent=C.format(info.current)+(info.current!==null?' ج.م':'');$('stickyWa').href=wa.href;$('stickyWa').textContent=available?'استفسر واطلب ↗':'اسأل عن التوفر ↗';
+
     const schema={'@context':'https://schema.org','@type':'Product',name:p.name,description:p.description || p.name,image:gallery.map(s=>new URL(s,location.href).href),sku:v.sku || String(p.id),brand:{'@type':'Brand',name:p.brand || ''}};
     if(info.current!==null) schema.offers={'@type':'Offer',url:url.href,priceCurrency:'EGP',price:info.current,availability:'https://schema.org/'+(available?'InStock':'OutOfStock')};
     ld.textContent=JSON.stringify(schema);
