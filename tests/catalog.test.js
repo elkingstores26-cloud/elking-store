@@ -13,7 +13,7 @@ test('Discount belongs to selected color, never sibling or parent with independe
 });
 test('Stock, zero stock, SKU and storage use selected variant',()=>{
   const v=C.resolve(base,{color:'Blue',stock:0,sku:'BLUE',storage:'512GB'});
-  assert.equal(C.available(v),false);assert.equal(v.sku,'BLUE');assert.equal(v.storage,'512GB');assert.equal(C.available(C.resolve({...base,inStock:false},{inStock:true})),false);
+  assert.equal(C.available(v),false);assert.equal(v.sku,'BLUE');assert.equal(v.storage,'512GB');assert.equal(C.available(C.resolve({...base,inStock:false},{inStock:true})),true);
 });
 test('Missing variant images revert to base gallery, and empty gallery remains empty',()=>{
   assert.deepEqual(C.images(C.resolve(base,{color:'Red',imgs:[]})),base.imgs);
@@ -50,4 +50,15 @@ test('Output escaping and unsafe image URLs',()=>{
 });
 test('Unknown price is a contact quote, never a zero offer',()=>{
   assert.match(C.priceHtml(C.summary({...base,price:'',originalPrice:''})),/السعر بالاتصال/);
+});
+
+test('New color gallery must not silently borrow a different color',()=>{
+  assert.deepEqual(C.images(C.resolve(base,{color:'Orange',imgs:[],useBaseImages:false})),[]);
+  assert.deepEqual(C.images(C.resolve(base,{color:'Orange',imgs:[],useBaseImages:true})),base.imgs);
+});
+test('Independent availability and stock preserve unavailable base color',()=>{
+  const p={...base,inStock:false,stock:0,variants:[{color:'Orange',inStock:true,stock:2,price:62000}]};
+  assert.equal(C.available(C.options(p)[0].view),false);
+  assert.equal(C.available(C.options(p)[1].view),true);
+  assert.equal(C.summary(p).current,62000);
 });

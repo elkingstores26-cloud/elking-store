@@ -29,6 +29,10 @@
     { name: 'أخضر',            hex: '#16A34A' },
     { name: 'وردي',            hex: '#F9A8D4' },
     { name: 'Deep Purple',      hex: '#5E548E' },
+    { name: 'برتقالي', hex: '#F97316' },
+    { name: 'بنفسجي', hex: '#9333EA' },
+    { name: 'بني', hex: '#92400E' },
+    { name: 'أصفر', hex: '#FACC15' },
     { name: 'أحمر',            hex: '#DC2626' },
   ];
 
@@ -222,6 +226,7 @@
   }
 
   function renderTable() {
+    renderQuickEntry();
     const tbody = document.getElementById('rows');
     tbody.innerHTML = '';
     const list = visibleRows();
@@ -263,6 +268,7 @@
           <button type="button" data-vd="${i}" class="text-red-500 hover:bg-red-50 rounded-lg w-8 h-8 flex items-center justify-center font-extrabold text-lg" title="حذف اللون">×</button>
         </div>
 
+        <p class="text-xs">${C.number(v.stock)===0?'المخزون صفر: سيظهر هذا اللون غير متوفر حتى تزيد الكمية.':'حدد التوفر والسعر وصور هذا اللون بشكل مستقل.'}</p>
         <!-- Color row -->
         <div class="grid grid-cols-[auto_1fr] gap-2 items-center">
           <label class="text-[11px] font-bold text-black/55">🎨 اللون</label>
@@ -296,9 +302,9 @@
           <label class="text-xs">المخزون<input type="number" min="0" step="1" data-vk="stock" data-vi="${i}" value="${escHtml(v.stock ?? '')}" class="w-full border rounded p-2"/></label>
           <label class="text-xs">التوفر<select data-vk="inStock" data-vi="${i}" class="w-full border rounded p-2"><option value="1" ${v.inStock!==false?'selected':''}>متوفر</option><option value="0" ${v.inStock===false?'selected':''}>غير متوفر</option></select></label>
         </div>
-        <!-- Per-variant images: optional gallery shown when this color is selected on the product page -->
+        <label class="block text-xs">عند عدم رفع صور<select data-vk="useBaseImages" data-vi="${i}" class="w-full border rounded p-2"><option value="0" ${v.useBaseImages===false?'selected':''}>عرض «الصور قريباً»</option><option value="1" ${v.useBaseImages!==false?'selected':''}>استخدام صور اللون الأساسي</option></select></label>
         <div>
-          <label class="text-[11px] font-bold text-black/55 mb-1.5 block">🖼️ صور خاصة باللون ده <span class="text-black/35 font-normal">(اختياري — لو فاضي يستخدم صور المنتج الرئيسي)</span></label>
+          <label class="text-[11px] font-bold text-black/55 mb-1.5 block">🖼️ صور خاصة باللون ده <span class="text-black/35 font-normal">(السلايدر الخاص بهذا اللون)</span></label>
           <div class="flex items-center gap-2 flex-wrap">
             ${imgsHtml}
             <label class="w-16 h-16 rounded-lg border-2 border-dashed border-black/15 hover:border-gold hover:bg-gold/5 flex flex-col items-center justify-center cursor-pointer text-black/40 text-[10px] font-bold transition shrink-0" title="ضيف صور للون ده">
@@ -318,7 +324,7 @@
         const i = parseInt(el.dataset.vi, 10);
         const k = el.dataset.vk;
         if (!draftVariants[i]) return;
-        draftVariants[i][k] = k === 'inStock' ? el.value !== '0' : el.value;
+        draftVariants[i][k] = ['inStock','useBaseImages'].includes(k) ? el.value !== '0' : el.value;
       });
     });
     // Wire up delete-variant buttons
@@ -364,9 +370,19 @@
     });
   }
   document.getElementById('m_addVariant')?.addEventListener('click', () => {
-    draftVariants.push({ id: crypto.randomUUID(), color: '', colorHex: '#0A0A0A', price: '', originalPrice: '', imgs: [] });
+    draftVariants.push({ id: crypto.randomUUID(), color: '', colorHex: '#0A0A0A', price: '', originalPrice: '', imgs: [], inStock:false, useBaseImages:false });
     renderVariantList();
   });
+
+  const colorTray=document.getElementById('m_quickColors');
+  colorTray.innerHTML=COLOR_PRESETS.map((p,i)=>`<button type="button" data-add-color="${i}" class="quick-color"><span style="background:${p.hex}"></span>${escHtml(p.name)}</button>`).join('');
+  colorTray.onclick=ev=>{
+    const b=ev.target.closest('[data-add-color]');if(!b)return;
+    const color=COLOR_PRESETS[Number(b.dataset.addColor)];
+    if(draftVariants.some(v=>v.color===color.name) || document.getElementById('m_color').value===color.name){toast('اللون موجود بالفعل');return;}
+    draftVariants.push({id:crypto.randomUUID(),color:color.name,colorHex:color.hex,price:'',originalPrice:'',imgs:[],inStock:false,useBaseImages:false});
+    renderVariantList();toast('أُضيف اللون غير متوفر — حدّد السعر والتوفر وارفع صوره');
+  };
 
   function openModal(r) {
     if(publishing) return;
@@ -376,6 +392,7 @@
     document.getElementById('m_cat').value = r.cat || 'new';
     document.getElementById('m_name').value = r.name || '';
     document.getElementById('m_sku').value=r.sku || '';
+    document.getElementById('m_dealerNote').value=r.dealerNote || '';
     document.getElementById('m_stock').value=r.stock ?? '';
     document.getElementById('m_status').value=r.status || 'published';
     document.getElementById('m_collections').innerHTML='<strong>المجموعات</strong>'+collections.map(c=>`<label class="block text-sm"><input type="checkbox" data-collection-id="${escHtml(c.id)}" ${(c.productIds || []).map(String).includes(String(r.id))?'checked':''}/> ${escHtml(c.title)}</label>`).join('');
@@ -564,7 +581,7 @@
     if(uploadsPending) {toast('انتظر اكتمال رفع الصور');return;}
     const value=id=>document.getElementById('m_'+id).value.trim();
     const candidate={...editing};
-    for(const key of ['cat','name','storage','color','colorHex','brand','price','originalPrice','description','battery','condition','sku','stock','status']) candidate[key]=value(key);
+    for(const key of ['cat','name','storage','color','colorHex','brand','price','originalPrice','description','battery','condition','sku','stock','status','dealerNote']) candidate[key]=value(key);
     // The established editor uses current price + before-discount price.
     delete candidate.salePrice;
     candidate.variants=draftVariants.map(v=>({...v,id:v.id || crypto.randomUUID(),imgs:(v.imgs || []).slice()}));
@@ -594,7 +611,7 @@
   // ===== Toolbar / global actions =====
   document.getElementById('addRow').addEventListener('click', () => {
     const cat = activeCat === 'all' ? 'new' : activeCat;
-    const r = { id: nextId++, cat, name: '', storage: '', color: '', colorHex: '', brand: '', price: '', originalPrice: '', description: '', img: '', imgs: [], featured: false, variants: [], inStock: true };
+    const r = { id: nextId++, cat, name: '', storage: '', color: '', colorHex: '', brand: '', price: '', originalPrice: '', description: '', img: '', imgs: [], featured: false, variants: [], inStock: false };
     openModal({...r,status:"draft"});
   });
 
@@ -878,14 +895,44 @@
     }
   });
 
+  const quickEdits=new Map();
+  function renderQuickEntry() {
+    const host=document.getElementById('quickRows');if(!host)return;
+    const category=document.getElementById('quickCategory').value;
+    const q=document.getElementById('quickSearch').value.trim().toLowerCase();
+    host.innerHTML=rows.filter(p=>(category==='all'||p.cat===category)&&String(p.name+' '+p.id).toLowerCase().includes(q)).flatMap(p=>[p,...(p.variants||[])].map((v,i)=>`<tr data-quick-id="${escHtml(p.id)}" data-quick-index="${i-1}" data-quick-variant="${i?escHtml(v.id||''):''}"><td><button type="button" data-quick-edit>${escHtml(p.name||'بدون اسم')}</button><small>${escHtml(v.color||'الأساسي')} · ${escHtml(v.storage||p.storage||'')} ${p.status==='draft'?'· مسودة':''}</small></td><td><input aria-label="السعر الحالي" data-quick-field="price" inputmode="decimal" value="${escHtml(v.price??'')}" placeholder="${i?'سعر الأساسي':'بالاستعلام'}"/></td><td><input aria-label="قبل الخصم" data-quick-field="originalPrice" inputmode="decimal" value="${escHtml(v.originalPrice??'')}"/></td><td><select aria-label="التوفر" data-quick-field="inStock"><option value="1" ${C.resolve(p,i?v:null).inStock!==false?'selected':''}>متوفر</option><option value="0" ${C.resolve(p,i?v:null).inStock===false?'selected':''}>غير متوفر</option></select><small>${C.available(C.resolve(p,i?v:null))?'ظاهر كمتوفر':'ظاهر غير متوفر (راجع الكمية)'}</small></td><td><input aria-label="المخزون" data-quick-field="stock" inputmode="numeric" value="${escHtml(v.stock??'')}" placeholder="اختياري"/></td></tr>`)).join('');
+    host.querySelectorAll('[data-quick-field]').forEach(input=>{
+      const tr=input.closest('tr'),key=JSON.stringify([tr.dataset.quickId,tr.dataset.quickIndex,input.dataset.quickField,tr.dataset.quickVariant]);
+      if(quickEdits.has(key))input.value=quickEdits.get(key);
+      input.oninput=()=>quickEdits.set(key,input.value);
+    });
+    host.querySelectorAll('[data-quick-edit]').forEach(b=>b.onclick=()=>openModal(rows.find(p=>String(p.id)===b.closest('tr').dataset.quickId)));
+  }
+  document.getElementById('quickCategory').onchange=renderQuickEntry;
+  document.getElementById('quickSearch').oninput=renderQuickEntry;
+  document.getElementById('quickSave').onclick=()=>{
+    if(publishing)return;
+    const next=clone(rows), changed=new Set();
+    for(const [key,raw] of quickEdits){
+      const [id,index,field,variantId]=JSON.parse(key),p=next.find(p=>String(p.id)===id),i=Number(index);
+      const v=p&&(i<0?p:variantId?p.variants?.find(v=>v.id===variantId):p.variants?.[i]);
+      if(!v){alert('تم تغيير منتج أثناء التعبئة. راجع المدخلات قبل الحفظ.');return;}
+      v[field]=field==='inStock'?raw==='1':raw.trim();changed.add(p);
+      if(field==='price'||field==='originalPrice')delete v.salePrice;
+    }
+    const errors=C.validate([...changed],[]);if(errors.length){alert(errors.join('\n'));return;}
+    const previous=rows;rows=next;if(!persist()){rows=previous;return;}
+    quickEdits.clear();renderTable();toast('تم حفظ الأسعار والتوفر في المسودة — انشر لتحديث الموقع');
+  };
+
   function renderCollections() {
     const host=document.getElementById('collectionEditors');
-    host.innerHTML=collections.map(c=>`<details class="collection-editor" data-cid="${escHtml(c.id)}"><summary class="font-bold">${escHtml(c.title)} ${c.active===false?'(مؤرشفة)':''}</summary>
+    host.innerHTML=collections.map(c=>`<details class="collection-editor" data-cid="${escHtml(c.id)}"><summary class="font-bold">${escHtml(c.title)} ${c.active===false?'(غير نشطة)':c.visible===false?'(مخفية)':'(ظاهرة)'} · ${(c.productIds || []).length} منتج</summary>
       <div class="editor-fields grid grid-cols-2 gap-3">
         <label>اسم المجموعة<input data-cfield="title" value="${escHtml(c.title)}"/></label>
         <label>الرابط (حروف إنجليزية)<input data-cfield="slug" dir="ltr" value="${escHtml(c.slug)}"/></label>
       </div>
-      <label><input type="checkbox" data-cfield="active" ${c.active!==false?'checked':''}/> نشطة (ألغِ للتأريشفة)</label>
+      <label><input type="checkbox" data-cfield="active" ${c.active!==false?'checked':''}/> نشطة (مطلوب لظهورها في الموقع)</label>
       <label><input type="checkbox" data-cfield="visible" ${c.visible!==false?'checked':''}/> ظاهرة في الموقع</label>
       <label><input type="checkbox" data-cfield="featured" ${c.featured?'checked':''}/> مميزة في الرئيسية</label>
       ${c.image?`<img src="${escHtml(C.safeImage(c.image))}" alt="" width="120"/>`:''}

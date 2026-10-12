@@ -80,7 +80,7 @@
   .stock-opt[data-stock="0"].active .stock-radio { border-color: #DC2626; color: #DC2626; }
   .stock-opt.active .stock-dot { opacity: 1 !important; }
 </style>
-<link rel="stylesheet" href="store.css?v=9" />
+<link rel="stylesheet" href="store.css?v=10" />
 </head>
 <body class="admin-page bg-cream text-ink">
 
@@ -174,6 +174,11 @@
     </div>
   </div>
 
+<details class="quick-entry"><summary>تعبئة سريعة — الأسعار والتوفر</summary>
+<p>عدّل الأسعار والمخزون ثم احفظ. المدخلات تظل محفوظة أثناء التنقل بين الأقسام والبحث، حتى تغلق الصفحة. كل لون له صف مستقل. اضغط اسم المنتج لتعديل الصور والمجموعات.</p>
+<div class="quick-toolbar"><select id="quickCategory" aria-label="قسم التعبئة"><option value="all">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option><option value="acc">إكسسوارات</option></select><input id="quickSearch" type="search" placeholder="ابحث في التعبئة السريعة"/><button id="quickSave" type="button">حفظ التعبئة في المسودة</button><a href="dealer-list.html" target="_blank">عرض ليستة التجار المنشورة ←</a></div>
+<div class="quick-scroll"><table><thead><tr><th>المنتج / اللون</th><th>السعر الحالي</th><th>قبل الخصم</th><th>التوفر</th><th>الكمية</th></tr></thead><tbody id="quickRows"></tbody></table></div>
+</details>
 <section id="collectionsAdmin" class="mt-8 bg-white rounded-2xl p-5 border border-black/5">
 <h2 class="text-xl font-extrabold">المجموعات</h2><p class="text-sm my-3">احفظ المجموعة ثم انشر الكتالوج. ترتيب المنتجات هنا هو ترتيبها في الموقع.</p>
 <button id="addCollection" type="button">إضافة مجموعة</button><div id="collectionEditors"></div></section>
@@ -315,8 +320,8 @@
 <label>SKU<input id="m_sku" type="text" class="w-full border rounded-lg p-2" /></label>
 <label>المخزون (اختياري)<input id="m_stock" type="number" min="0" step="1" class="w-full border rounded-lg p-2" /></label>
 <label>حالة النشر<select id="m_status" class="w-full border rounded-lg p-2"><option value="published">منشور</option><option value="draft">مسودة</option><option value="archived">مؤرشف</option></select></label>
-</div><div id="m_collections" class="my-4"></div><div class="text-[11px] text-black/45 mb-2">لو نفس الموبايل بألوان مختلفة وكل لون له سعر — ضيفهم هنا. العميل يقدر يختار اللون من صفحة المنتج ويشوف السعر بيتغيّر.</div>
-        <div id="m_variants" class="space-y-2"></div>
+</div><label>ملاحظة لليستة التجار (علبة / ضمان / شريحة)<input id="m_dealerNote" class="w-full border rounded-lg p-2"/></label><div id="m_collections" class="my-4"></div><div class="text-[11px] text-black/45 mb-2">لو نفس الموبايل بألوان مختلفة وكل لون له سعر — ضيفهم هنا. العميل يقدر يختار اللون من صفحة المنتج ويشوف السعر بيتغيّر.</div>
+        <p class="text-xs my-2">إضافة لون جاهز (يبدأ غير متوفر، وله صور مستقلة). لأي لون آخر استخدم «ضيف لون».</p><div id="m_quickColors" class="quick-colors"></div><div id="m_variants" class="space-y-2"></div>
       </div>
     </div>
 
@@ -391,9 +396,9 @@
 
 <div id="toast" role="status" aria-live="polite" class="toast">تم الحفظ ✓</div>
 
-<script src="products.js?v=9"></script>
-<script src="catalog.js?v=9"></script>
-<script src="admin.js?v=9"></script>
+<script src="products.js?v=10"></script>
+<script src="catalog.js?v=10"></script>
+<script src="admin.js?v=10"></script>
 
 </body>
 </html>

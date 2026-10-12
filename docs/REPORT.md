@@ -58,3 +58,14 @@ Screenshots under `docs/screenshots` show isolated test data, not actual invento
 6. No dedicated quotation workflow, cart, orders, customer accounts, or separately editable homepage layout existed; these were not invented. Existing offers and product/category/collection presentation were improved.
 
 **Readiness:** ready for code/content review and staging. Do not deploy automatically. Review inventory anomalies, verify with an authorized publishing account in a non-production branch, then approve production release. Preserve subsequent production catalog commits when merging.
+
+## Follow-up: dashboard-first workflow and dealer list (12 October 2026)
+
+- Added Orange, Purple, Brown and Yellow presets and one-click creation of named color variants. New products/colors start unavailable; new colors explicitly default to their own gallery. Borrowing the base gallery is now an explicit editor setting (legacy records retain existing behavior).
+- Explicit variant availability is independent of base-color availability. A zero quantity still makes the option unavailable; the editor explains this effective state.
+- Added quick price/discount/availability/quantity entry for new, used and accessories, including separate variant rows. Pending inputs survive category/search changes, validation precedes draft storage, failed storage retains edits, and variant IDs prevent applying pending edits to a deleted sibling.
+- Added dealer-list.html with secondary homepage entry, new/used/accessory tabs, search, available-only filter, copy/print, product links and contact actions. It reads the same published catalog, including selected-color prices, stock, used condition and optional dealer notes. No separate wholesale/private dataset was introduced.
+- Collection editor summaries now explain active/hidden state and membership count; fixed copied collection canonical/OG URLs.
+- Production data is unchanged: all 94 records explicitly have inStock=true; no published collections exist. Accurate availability and merchandising memberships must be supplied through the dashboard. Known questionable price entries remain untouched.
+- Verification: 25 Node tests pass, including actual dealer controller and quick-entry save handlers. Static syntax/local-link build passes. In browser, adding Orange defaults to unavailable; changing its price to 64000 survives category switching, draft save and reload. Dealer used tab renders battery/condition. No dashboard JS errors observed. Existing full upload/publish/gallery flow was tested in the preceding change; this follow-up did not repeat a live publication.
+- No production writes, push or deployment. Work remains on fix/king-store-v2.

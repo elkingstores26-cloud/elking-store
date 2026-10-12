@@ -38,8 +38,8 @@
       originalPrice:ownsPrice ? variant.originalPrice : (variant.originalPrice ?? product.originalPrice),
       storage:variant.storage || product.storage, sku:variant.sku || product.sku || '',
       stock:variant.stock === '' || variant.stock == null ? product.stock : variant.stock,
-      inStock:product.inStock !== false && variant.inStock !== false,
-      imgs:images(variant).length ? images(variant) : images(product)};
+      inStock:variant.inStock == null ? product.inStock !== false : variant.inStock !== false,
+      imgs:images(variant).length ? images(variant) : (variant.useBaseImages === false ? [] : images(product))};
     return result;
   }
   function options(product) {
