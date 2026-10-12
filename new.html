@@ -45,9 +45,9 @@
   .sale-strip { background-color:#0A0A0A; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='none' stroke='%23D4AF37' stroke-opacity='0.10' stroke-width='1'><path d='M0 30 L30 0 L60 30 L30 60 Z'/></g></svg>"); }
   .num-en { font-family: 'Inter', system-ui; font-feature-settings: 'tnum'; }
 </style>
-<link rel="stylesheet" href="store.css?v=10" />
+<link rel="stylesheet" href="store.css?v=20261012-audit2" />
 </head>
-<body class="bg-cream text-ink">
+<body class="category-page bg-cream text-ink">
 
 <div id="layout-header"></div>
 
@@ -57,10 +57,10 @@
     <div>
       <div class="inline-flex items-center gap-2 bg-gold/15 border border-gold/40 text-gold text-[12px] font-bold px-3 py-1 rounded-full mb-3">
         <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-        <span data-update-pill>تحديث الليستة · اليوم</span>
+        <span data-update-pill>الليستة المنشورة</span>
       </div>
       <h1 class="text-3xl md:text-5xl font-black leading-[1.1] mb-1.5" data-page-title>موبايلات جديدة</h1>
-      <p class="text-white/60 text-sm md:text-base" data-page-sub>اضغط على أي موبايل تطلبه على واتساب فوراً.</p>
+      <p class="text-white/60 text-sm md:text-base" data-page-sub>اختار المنتج وشوف الألوان والتفاصيل، ثم تواصل معنا للطلب.</p>
     </div>
     <nav class="text-[13px] text-white/55 flex items-center gap-2">
       <a href="index.html" class="hover:text-gold">الرئيسية</a>
@@ -75,18 +75,18 @@
   <div class="max-w-6xl mx-auto px-6 py-3.5 flex flex-wrap items-center gap-3">
     <div class="relative flex-1 min-w-[200px] max-w-md">
       <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
-      <input id="search" placeholder="ابحث عن موديل…" class="w-full bg-cream border border-black/10 rounded-full pe-10 ps-4 py-2.5 text-[14px] focus:outline-none focus:border-gold focus:bg-white" />
+      <input id="search" type="search" aria-label="ابحث عن موديل أو ماركة" placeholder="ابحث عن موديل…" class="w-full bg-cream border border-black/10 rounded-full pe-10 ps-4 py-2.5 text-[14px] focus:outline-none focus:border-gold focus:bg-white" />
     </div>
     <div id="brandFilters" class="flex items-center gap-2 overflow-x-auto"></div>
     <div class="ms-auto flex items-center gap-2 text-[13px]">
-      <select id="sortBy" class="bg-cream border border-black/10 rounded-full px-3 py-2 font-semibold focus:outline-none focus:border-gold">
-        <option value="default">الترتيب: الأحدث</option>
+      <select id="sortBy" aria-label="ترتيب المنتجات" class="bg-cream border border-black/10 rounded-full px-3 py-2 font-semibold focus:outline-none focus:border-gold">
+        <option value="default">الترتيب: ترتيب المتجر</option>
         <option value="low">السعر: من الأقل</option>
         <option value="high">السعر: من الأعلى</option>
         <option value="az">الاسم: أ — ي</option>
       </select>
       <span class="text-black/45 hidden md:inline">·</span>
-      <span class="text-black/55"><span id="count" class="num-en font-bold text-ink">0</span> منتج</span>
+      <span class="text-black/55"><span aria-live="polite" id="count" class="num-en font-bold text-ink">0</span> منتج</span>
     </div>
   </div>
 </section>
@@ -115,7 +115,7 @@
   <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-[13px] text-black/55">
     <div class="flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-wagreen animate-pulse"></span>
-      الأسعار محدّثة <span data-update-time class="font-bold text-ink num-en">اليوم</span>
+      الأسعار والتوفر حسب الكتالوج <span data-update-time class="font-bold text-ink num-en">تأكد عند الطلب</span>
     </div>
     <a href="https://wa.me/201017955559" class="inline-flex items-center gap-2 text-wagreen hover:underline font-bold">
       <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487 2.981 1.286 2.981.857 3.518.803.538-.054 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
@@ -127,8 +127,8 @@
 <div id="layout-footer"></div>
 
 <script src="products.js?v=10"></script>
-<script src="catalog.js?v=10"></script>
-<script src="layout.js?v=10" data-active="new"></script>
+<script src="catalog.js?v=20261012-audit2"></script>
+<script src="layout.js?v=20261012-audit2" data-active="new"></script>
 <script>
 (function () {
   const CATEGORY = 'new';
@@ -139,19 +139,18 @@
   let q = '';
   let sort = 'default';
 
-  // Today's date in Arabic
-  const today = new Intl.DateTimeFormat('ar-EG-u-nu-arab', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
-  document.querySelectorAll('[data-update-pill]').forEach(e => e.textContent = 'تحديث الليستة · ' + today);
-  document.querySelectorAll('[data-update-time]').forEach(e => e.textContent = today);
+  // No catalog publication timestamp is available; never imply today's freshness.
+  document.querySelectorAll('[data-update-pill]').forEach(e => e.textContent = 'الليستة المنشورة');
+  document.querySelectorAll('[data-update-time]').forEach(e => e.textContent = 'تأكد من السعر والتوفر عند الطلب');
 
   // Brand filters
   const brands = ['الكل', ...new Set(items.map(p => p.brand))];
   const fb = document.getElementById('brandFilters');
-  fb.innerHTML = brands.map((b,i) => `<button data-b="${i===0?'all':KingCatalog.escape(b)}" class="filter-chip ${i===0?'active':''} border border-black/10 bg-cream rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap hover:border-gold">${KingCatalog.escape(b)}</button>`).join('');
+  fb.innerHTML = brands.map((b,i) => `<button aria-pressed="${i===0}" data-b="${i===0?'all':KingCatalog.escape(b)}" class="filter-chip ${i===0?'active':''} border border-black/10 bg-cream rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap hover:border-gold">${KingCatalog.escape(b)}</button>`).join('');
   fb.addEventListener('click', e => {
     const btn = e.target.closest('button'); if(!btn) return;
-    fb.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
+    fb.querySelectorAll('button').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+    btn.classList.add('active');btn.setAttribute('aria-pressed','true');
     activeBrand = btn.dataset.b;
     render();
   });
@@ -161,34 +160,35 @@
   function row(p) {
     const info = KingCatalog.summary(p);
     const outOfStock = !info.inStock;
+    p = {...p, battery:KingCatalog.escape(p.battery), condition:KingCatalog.escape(p.condition)};
     const extraCell = outOfStock
-      ? `<div class="md:col-span-2 md:text-center text-[13px] flex md:block items-center gap-2">
+      ? `<div class="row-status md:col-span-2 md:text-center text-[13px] flex md:block items-center gap-2">
            <div class="md:hidden text-black/40 text-[11px]">الحالة:</div>
            <div class="inline-flex items-center gap-1 bg-red-50 text-red-700 font-extrabold px-2.5 py-1 rounded-full text-[12px] border border-red-200">⛔ غير متوفر</div>
          </div>`
       : (CATEGORY === 'used'
-        ? `<div class="md:col-span-2 md:text-center text-[13px] flex md:block items-center gap-2">
+        ? `<div class="row-status md:col-span-2 md:text-center text-[13px] flex md:block items-center gap-2">
              <div class="md:hidden text-black/40 text-[11px]">الحالة:</div>
              <div><span class="inline-flex items-center gap-1 bg-gold/10 text-gold-dark font-bold px-2.5 py-1 rounded-full text-[12px]"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M11 7h2v6h-2zM12 17a1 1 0 110-2 1 1 0 010 2zm0-15A10 10 0 102 12 10 10 0 0012 2z"/></svg>${p.battery || '—'}</span></div>
              <div class="md:mt-1 text-[11px] text-black/55">${p.condition || ''}</div>
            </div>`
-        : `<div class="md:col-span-2 md:text-center text-[13px] flex md:block items-center gap-2">
+        : `<div class="row-status md:col-span-2 md:text-center text-[13px] flex md:block items-center gap-2">
              <div class="md:hidden text-black/40 text-[11px]">الحالة:</div>
              <div class="inline-flex items-center gap-1 text-gold-dark font-bold text-[12px]"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>متوفر · جديد</div>
            </div>`);
-    p = {...p, name:KingCatalog.escape(p.name), brand:KingCatalog.escape(p.brand), storage:KingCatalog.escape(p.storage), color:KingCatalog.escape(p.color), description:KingCatalog.escape(p.description), battery:KingCatalog.escape(p.battery), condition:KingCatalog.escape(p.condition), img:KingCatalog.escape(KingCatalog.images(info.view)[0] || "elking-logo.png"), colorHex:KingCatalog.hex(p.colorHex)};
+    p = {...p, name:KingCatalog.escape(p.name), brand:KingCatalog.escape(p.brand), storage:KingCatalog.escape(p.storage), color:KingCatalog.escape(p.color), description:KingCatalog.escape(p.description), img:KingCatalog.escape(KingCatalog.images(info.view)[0] || "elking-logo.png"), colorHex:KingCatalog.hex(p.colorHex)};
 
     return `
-      <a href="product.html?id=${p.id}" class="row block px-3 md:px-5 py-3.5 md:py-4 ${outOfStock ? 'opacity-60' : ''}">
-        <div class="grid grid-cols-12 md:grid-cols-12 gap-3 md:gap-4 items-center">
+      <a href="product.html?id=${encodeURIComponent(p.id)}" class="row block px-3 md:px-5 py-3.5 md:py-4 ${outOfStock ? 'opacity-60' : ''}">
+        <div class="catalog-row-grid grid grid-cols-12 md:grid-cols-12 gap-3 md:gap-4 items-center">
           <!-- thumb -->
-          <div class="col-span-2 md:col-span-1">
+          <div class="row-photo col-span-2 md:col-span-1">
             <div class="w-14 h-14 md:w-12 md:h-12 rounded-xl bg-cream border border-black/5 overflow-hidden">
               <img class="row-img w-full h-full object-cover ${outOfStock ? 'grayscale' : ''}" src="${p.img}" alt="${p.name}" loading="lazy" />
             </div>
           </div>
           <!-- name + storage + color + description -->
-          <div class="col-span-7 md:col-span-5 min-w-0">
+          <div class="row-details col-span-7 md:col-span-5 min-w-0">
             <div class="row-name font-extrabold text-[15px] md:text-[16px] tracking-tight truncate">${p.name}</div>
             <div class="text-black/55 text-[12.5px] truncate flex items-center gap-1.5">
               ${p.colorHex ? `<span class="inline-block w-3 h-3 rounded-full border border-black/15 shrink-0" style="background:${p.colorHex}"></span>` : ''}
@@ -203,7 +203,7 @@
           <!-- extra (status / battery) -->
           ${extraCell}
           <!-- price + WA -->
-          <div class="col-span-3 md:col-span-2 md:text-end">
+          <div class="row-price col-span-3 md:col-span-2 md:text-end">
             ${KingCatalog.priceHtml(info)}
             <span class="inline-block mt-2 text-gold-dark font-bold text-[12px]">التفاصيل والألوان ←</span>
           </div>
@@ -215,9 +215,7 @@
     let list = items.slice();
     if (activeBrand !== 'all') list = list.filter(p => p.brand === activeBrand);
     if (q) list = list.filter(p => (p.name + ' ' + p.storage + ' ' + p.brand).toLowerCase().includes(q));
-    const num = p => KingCatalog.summary(p).current ?? Infinity;
-    if (sort === 'low') list.sort((a,b) => num(a) - num(b));
-    if (sort === 'high') list.sort((a,b) => num(b) - num(a));
+    if (sort === 'low' || sort === 'high') list.sort((a,b) => KingCatalog.comparePrice(a,b,sort));
     if (sort === 'az') list.sort((a,b) => a.name.localeCompare(b.name, 'ar'));
     document.getElementById('count').textContent = list.length;
     const lst = document.getElementById('list');

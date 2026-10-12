@@ -80,7 +80,7 @@
   .stock-opt[data-stock="0"].active .stock-radio { border-color: #DC2626; color: #DC2626; }
   .stock-opt.active .stock-dot { opacity: 1 !important; }
 </style>
-<link rel="stylesheet" href="store.css?v=10" />
+<link rel="stylesheet" href="store.css?v=20261012-audit2" />
 </head>
 <body class="admin-page bg-cream text-ink">
 
@@ -132,8 +132,8 @@
       <button data-c="acc" class="cat-tab px-4 py-1.5 rounded-full text-[13px] font-bold text-black/65">إكسسوارات</button>
     </div>
     <div class="ms-auto flex items-center gap-2">
-      <input id="searchBox" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="elking-admin-search" placeholder="ابحث…" class="bg-white border border-black/10 rounded-full px-4 py-2 text-[13px] focus:outline-none focus:border-gold w-48"/>
-      <select id="sortPick" class="bg-white border border-black/10 rounded-full px-3 py-2 text-[12px] font-bold focus:outline-none focus:border-gold">
+      <input id="searchBox" aria-label="بحث المنتجات" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="elking-admin-search" placeholder="ابحث…" class="bg-white border border-black/10 rounded-full px-4 py-2 text-[13px] focus:outline-none focus:border-gold w-48"/>
+      <select id="sortPick" aria-label="ترتيب لوحة المنتجات" class="bg-white border border-black/10 rounded-full px-3 py-2 text-[12px] font-bold focus:outline-none focus:border-gold">
         <option value="">ترتيب…</option>
         <option value="name-az">الاسم (أ — ي)</option>
         <option value="brand">الماركة</option>
@@ -149,6 +149,7 @@
     دوس على أي منتج عشان تعدّله · التعديلات بتتحفظ في المتصفح
   </div>
 
+  <p class="text-xs text-black/55 mb-3 md:hidden">اضغط على المنتج للتحرير، أو اسحب الجدول أفقياً لعرض الأسعار وباقي التفاصيل.</p>
   <!-- Products table (display-only; click a row to edit) -->
   <div class="bg-white rounded-2xl border border-black/5 overflow-hidden shadow-sm">
     <div class="overflow-x-auto">
@@ -188,7 +189,7 @@
       <li>عدّل أو ضيف منتجات + ارفع صور.</li>
       <li>اضغط <span class="bg-gold text-ink font-bold px-2 py-0.5 rounded">نشر على الموقع</span> فوق على اليسار.</li>
       <li>الصور بترفع كملفات منفصلة على GitHub، وملف <code class="bg-cream px-1.5 py-0.5 rounded text-[12px] num-en">products.js</code> بيتحدّث تلقائي.</li>
-      <li>الموقع بيتحدّث على <span class="num-en">elking-store.com</span> خلال دقيقة.</li>
+      <li>الموقع بيتحدّث على <span class="num-en">elking-store.com</span> بعد اكتمال نشر GitHub Pages وتحديث التخزين المؤقت.</li>
       <li class="text-black/45">للنسخ الاحتياطي بس: زرار <span class="bg-cream px-2 py-0.5 rounded font-bold">نزّل</span> بينزّل ملف products.js على جهازك.</li>
     </ol>
   </details>
@@ -197,13 +198,13 @@
 
 <!-- =========================== EDIT MODAL =========================== -->
 <div id="editModal" class="modal-back">
-  <div class="modal" role="dialog" aria-modal="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <header>
       <div class="flex items-center gap-3">
         <span id="modalCatBadge" class="cat-pill cat-new">جديد</span>
         <h3 id="modalTitle" class="font-extrabold text-[18px]">تحرير المنتج</h3>
       </div>
-      <button id="modalClose" class="text-white/60 hover:text-white">
+      <button id="modalClose" aria-label="إغلاق محرر المنتج" class="text-white/60 hover:text-white">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </header>
@@ -342,10 +343,10 @@
 
 <!-- =========================== SETTINGS MODAL =========================== -->
 <div id="settingsModal" class="modal-back">
-  <div class="modal" role="dialog" aria-modal="true" style="max-width: 580px;">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" style="max-width: 580px;">
     <header>
-      <h3 class="font-extrabold text-[18px]">إعدادات النشر المباشر</h3>
-      <button id="settingsClose" class="text-white/60 hover:text-white">
+      <h3 id="settingsTitle" class="font-extrabold text-[18px]">إعدادات النشر المباشر</h3>
+      <button id="settingsClose" aria-label="إغلاق إعدادات النشر" class="text-white/60 hover:text-white">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </header>
@@ -397,8 +398,8 @@
 <div id="toast" role="status" aria-live="polite" class="toast">تم الحفظ ✓</div>
 
 <script src="products.js?v=10"></script>
-<script src="catalog.js?v=10"></script>
-<script src="admin.js?v=10"></script>
+<script src="catalog.js?v=20261012-audit2"></script>
+<script src="admin.js?v=20261012-audit2"></script>
 
 </body>
 </html>

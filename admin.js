@@ -6,6 +6,7 @@
   let rows = [], collections = [], baseCatalog = null, draftDirty = false, publishing = false;
   let savedRevision = null, storageReadFailed = false;
   let uploadsPending = 0;
+  const collectionDrafts = new Map();
   const clone = value => JSON.parse(JSON.stringify(value));
   const snapshot = () => ({products:rows,collections});
   const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
@@ -86,6 +87,8 @@
       const revision=crypto.randomUUID();
       localStorage.setItem(DRAFT_KEY,JSON.stringify({...snapshot(),base:baseCatalog,dirty,revision}));
       savedRevision=revision;draftDirty=dirty;
+      const status=document.getElementById('loadStatus');
+      if(status)status.textContent=dirty?'مسودة محلية محفوظة — لم تُنشر بعد':'تم التحقق من الكتالوج المحفوظ';
       return true;
     } catch(error) {
       alert('لم يتم حفظ المسودة: '+error.message+'\nنزّل الكتالوج للاحتفاظ بالتعديلات.');
@@ -386,6 +389,7 @@
 
   function openModal(r) {
     if(publishing) return;
+    if(collectionDrafts.size){toast('احفظ تعديلات المجموعات أولاً');return;}
     editing = r;
     draftImgs = (r.imgs || []).slice();
     document.getElementById('modalTitle').textContent = r.name ? 'تحرير: ' + r.name : 'منتج جديد';
@@ -415,6 +419,7 @@
     syncCatBadge();
     syncUsedFields();
     renderImgGrid();
+    modalReturnFocus=document.activeElement;
     document.getElementById('editModal').classList.add('show');
     document.body.style.overflow = 'hidden';
     setTimeout(() => document.getElementById('m_name').focus(), 50);
@@ -425,6 +430,8 @@
     document.body.style.overflow = '';
     editing = null;
     draftImgs = [];
+    if(modalReturnFocus?.isConnected)modalReturnFocus.focus();
+    else document.getElementById('addRow').focus();
   }
 
   function syncCatBadge() {
@@ -535,10 +542,10 @@
     grid.innerHTML = COLOR_PRESETS.map(p => {
       const isActive = p.name.toLowerCase() === currentName || p.hex.toLowerCase() === currentHex;
       return `
-        <div class="swatch ${isActive ? 'active' : ''}" data-name="${p.name}" data-hex="${p.hex}">
+        <button type="button" aria-pressed="${isActive}" class="swatch ${isActive ? 'active' : ''}" data-name="${p.name}" data-hex="${p.hex}">
           <span class="swatch-dot" style="background:${p.hex}"></span>
           <span class="swatch-name">${p.name}</span>
-        </div>
+        </button>
       `;
     }).join('');
     grid.querySelectorAll('.swatch').forEach(el => {
@@ -774,6 +781,7 @@
   async function publishNow() {
     if(publishing) return;
     if(uploadsPending) {toast('انتظر اكتمال رفع الصور');return;}
+    if(collectionDrafts.size || quickEdits.size){alert('احفظ تعديلات المجموعات والتعبئة السريعة في المسودة قبل النشر.');return;}
     const s=getSettings();
     if(!s.token || !s.repo) {openSettings();return;}
     const errors=C.validate(rows,collections);
@@ -819,7 +827,7 @@
       const fresh=await fetchServerCatalog();
       baseCatalog=clone(fresh);rows=fresh.products.map(normalize);collections=fresh.collections;
       nextId=rows.reduce((max,r)=>Math.max(max,Number(r.id)||0),0)+1;
-      if(!persist(false)) return;renderCollections();
+      if(!persist(false)) return;collectionDrafts.clear();quickEdits.clear();renderCollections();
       renderTable();
       toast(`✅ اتحمّل ${rows.length} منتج من الموقع`);
     } catch (e) {
@@ -844,11 +852,14 @@
     document.getElementById('s_branch').value = s.branch || 'main';
     document.getElementById('s_token').value = s.token || '';
     document.getElementById('s_status').classList.add('hidden');
+    modalReturnFocus=document.activeElement;
     document.getElementById('settingsModal').classList.add('show');
+    document.getElementById('s_repo').focus();
     document.body.style.overflow = 'hidden';
   }
   function closeSettings() {
     document.getElementById('settingsModal').classList.remove('show');
+    modalReturnFocus?.focus();
     document.body.style.overflow = '';
   }
   function showStatus(ok, msg) {
@@ -927,7 +938,7 @@
 
   function renderCollections() {
     const host=document.getElementById('collectionEditors');
-    host.innerHTML=collections.map(c=>`<details class="collection-editor" data-cid="${escHtml(c.id)}"><summary class="font-bold">${escHtml(c.title)} ${c.active===false?'(غير نشطة)':c.visible===false?'(مخفية)':'(ظاهرة)'} · ${(c.productIds || []).length} منتج</summary>
+    host.innerHTML=collections.map(c=>collectionDrafts.get(c.id) || c).map(c=>`<details ${collectionDrafts.has(c.id)?'open':''} class="collection-editor" data-cid="${escHtml(c.id)}"><summary class="font-bold">${escHtml(c.title)} ${c.active===false?'(غير نشطة)':c.visible===false?'(مخفية)':'(ظاهرة)'} · ${(c.productIds || []).length} منتج</summary>
       <div class="editor-fields grid grid-cols-2 gap-3">
         <label>اسم المجموعة<input data-cfield="title" value="${escHtml(c.title)}"/></label>
         <label>الرابط (حروف إنجليزية)<input data-cfield="slug" dir="ltr" value="${escHtml(c.slug)}"/></label>
@@ -941,29 +952,30 @@
       <label>بحث المنتجات<input data-csearch type="search" placeholder="اسم المنتج أو كوده"/></label>
       <div class="collection-products">${rows.map(p=>`<label data-product-label="${escHtml((p.name+' '+p.id).toLowerCase())}"><input type="checkbox" data-cproduct="${escHtml(p.id)}" ${(c.productIds || []).map(String).includes(String(p.id))?'checked':''}/> ${escHtml(p.name || 'مسودة بدون اسم')} (${escHtml(p.id)})</label>`).join('')}</div>
       <p class="text-sm mt-3">ترتيب المنتجات المحددة</p><ol class="collection-order">${(c.productIds || []).map(id=>{const p=rows.find(p=>String(p.id)===String(id));return `<li class="my-2">${escHtml(p?.name || id)} <button type="button" data-up="${escHtml(id)}" aria-label="تحريك المنتج لأعلى">↑</button> <button type="button" data-down="${escHtml(id)}" aria-label="تحريك المنتج لأسفل">↓</button></li>`;}).join('')}</ol>
-      <button data-save-collection type="button">حفظ المجموعة</button>
+      <button data-save-collection type="button">حفظ المجموعة${collectionDrafts.has(c.id)?' · تغييرات غير محفوظة':''}</button>
       <a href="collections.html?slug=${encodeURIComponent(c.slug)}" class="text-sm">عرض المنشور ←</a>
     </details>`).join('');
     host.querySelectorAll('[data-cid]').forEach(box=>{
       const original=collections.find(c=>c.id===box.dataset.cid);
-      const draft=clone(original);
+      const draft=clone(collectionDrafts.get(original.id) || original);
+      const remember=()=>{collectionDrafts.set(draft.id,draft);box.querySelector('[data-save-collection]').textContent='حفظ المجموعة · تغييرات غير محفوظة';};
       const order=box.querySelector('.collection-order');
       function renderOrder(){
         order.innerHTML=(draft.productIds || []).map(id=>`<li class="my-2">${escHtml(rows.find(p=>String(p.id)===String(id))?.name || id)} <button type="button" data-up="${escHtml(id)}" aria-label="تحريك المنتج لأعلى">↑</button> <button type="button" data-down="${escHtml(id)}" aria-label="تحريك المنتج لأسفل">↓</button></li>`).join('');
       }
-      box.querySelectorAll('[data-cfield]').forEach(input=>input.oninput=()=>{draft[input.dataset.cfield]=input.type==='checkbox'?input.checked:input.value.trim();});
+      box.querySelectorAll('[data-cfield]').forEach(input=>input.oninput=()=>{draft[input.dataset.cfield]=input.type==='checkbox'?input.checked:input.value.trim();remember();});
       box.querySelector('[data-csearch]').oninput=ev=>box.querySelectorAll('[data-product-label]').forEach(label=>label.hidden=!label.dataset.productLabel.includes(ev.target.value.toLowerCase()));
       box.querySelectorAll('[data-cproduct]').forEach(input=>input.onchange=()=>{
         const id=rows.find(p=>String(p.id)===input.dataset.cproduct).id;
         draft.productIds=(draft.productIds || []).filter(x=>String(x)!==String(id));
-        if(input.checked)draft.productIds.push(id);renderOrder();
+        if(input.checked)draft.productIds.push(id);remember();renderOrder();
       });
-      order.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const id=b.dataset.up || b.dataset.down;const from=draft.productIds.findIndex(x=>String(x)===id);const to=from+(b.dataset.up?-1:1);if(to>=0 && to<draft.productIds.length){[draft.productIds[from],draft.productIds[to]]=[draft.productIds[to],draft.productIds[from]];renderOrder();}};
+      order.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const id=b.dataset.up || b.dataset.down;const from=draft.productIds.findIndex(x=>String(x)===id);const to=from+(b.dataset.up?-1:1);if(to>=0 && to<draft.productIds.length){[draft.productIds[from],draft.productIds[to]]=[draft.productIds[to],draft.productIds[from]];remember();renderOrder();}};
       box.querySelector('[data-cimage]').onchange=async ev=>{
         const file=ev.target.files[0];if(!file)return;uploadsPending++;
-        try {draft.image=await fileToCompressedDataURL(file);toast('تم تجهيز صورة المجموعة — احفظ المجموعة');}catch(error){toast('فشل رفع صورة المجموعة');}finally{uploadsPending--;}
+        try {draft.image=await fileToCompressedDataURL(file);remember();toast('تم تجهيز صورة المجموعة — احفظ المجموعة');}catch(error){toast('فشل رفع صورة المجموعة');}finally{uploadsPending--;}
       };
-      box.querySelector('[data-remove-image]').onclick=()=>{draft.image='';toast('تمت إزالة الصورة من المسودة — احفظ المجموعة');};
+      box.querySelector('[data-remove-image]').onclick=()=>{draft.image='';remember();toast('تمت إزالة الصورة من المسودة — احفظ المجموعة');};
       box.querySelector('[data-save-collection]').onclick=()=>{
         if(publishing || uploadsPending){toast('انتظر اكتمال العملية');return;}
         const next=collections.map(c=>c.id===draft.id?draft:c);
@@ -971,6 +983,7 @@
         if(errors.length){alert(errors.join('\n'));return;}
         const previous=collections;collections=next;
         if(!persist()){collections=previous;return;}
+        collectionDrafts.delete(draft.id);
         renderCollections();toast('تم حفظ المجموعة — انشر لتحديث الموقع');
       };
     });
@@ -982,6 +995,26 @@
     if(!persist()){collections.pop();return;}
     renderCollections();document.querySelector(`[data-cid="${id}"]`).open=true;
   };
+
+
+  // Keep keyboard navigation inside the visible editor and return to its trigger.
+  let modalReturnFocus=null;
+  document.querySelectorAll('.field').forEach(field=>{
+    const label=field.querySelector(':scope > label'),control=field.querySelector(':scope > input[id],:scope > select[id],:scope > textarea[id]');
+    if(label&&control)label.htmlFor=control.id;
+  });
+  document.addEventListener('keydown',event=>{
+    const modal=document.querySelector('.modal-back.show');if(!modal)return;
+    if(event.key==='Escape' && modal.id==='settingsModal'){event.preventDefault();closeSettings();return;}
+    if(event.key!=='Tab')return;
+    const controls=[...modal.querySelectorAll('a[href],button,input,select,textarea,[tabindex="0"]')].filter(el=>!el.disabled&&el.getClientRects().length);
+    const first=controls[0],last=controls[controls.length-1];
+    if(event.shiftKey && (document.activeElement===first || !modal.contains(document.activeElement))){event.preventDefault();last?.focus();}
+    else if(!event.shiftKey && (document.activeElement===last || !modal.contains(document.activeElement))){event.preventDefault();first?.focus();}
+  });
+  window.addEventListener('beforeunload',event=>{
+    if(collectionDrafts.size || quickEdits.size){event.preventDefault();event.returnValue='';}
+  });
 
   loadInitial().then(()=>{
     renderTable();

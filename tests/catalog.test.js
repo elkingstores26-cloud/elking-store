@@ -62,3 +62,9 @@ test('Independent availability and stock preserve unavailable base color',()=>{
   assert.equal(C.available(C.options(p)[1].view),true);
   assert.equal(C.summary(p).current,62000);
 });
+
+test('Price sorting keeps quote-only products last in both directions',()=>{
+ const products=[{name:'Quote'},{name:'Low',price:10},{name:'High',price:20},{name:'Variant',price:30,variants:[{color:'Blue',price:15}]}];
+ assert.deepEqual([...products].sort((a,b)=>C.comparePrice(a,b,'low')).map(p=>p.name),['Low','Variant','High','Quote']);
+ assert.deepEqual([...products].sort((a,b)=>C.comparePrice(a,b,'high')).map(p=>p.name),['High','Variant','Low','Quote']);
+});

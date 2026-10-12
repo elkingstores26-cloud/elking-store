@@ -58,6 +58,12 @@
     const values = all.map(v=>price(v).current);
     return {...price(view), view, from:new Set(values).size > 1, inStock:all.some(available)};
   }
+  function comparePrice(a,b,direction='low') {
+    const x=summary(a).current,y=summary(b).current;
+    if(x===null)return y===null?0:1;
+    if(y===null)return -1;
+    return direction==='high'?y-x:x-y;
+  }
   function priceHtml(info) {
     return `<div class="catalog-price">${info.from ? '<span class="price-from">يبدأ من </span>' : ''}${info.original !== null ? `<del>${format(info.original)} ج.م</del>` : ''}<strong>${format(info.current)}${info.current !== null ? ' ج.م' : ''}</strong>${info.savings ? `<small>وفّر ${format(info.savings)} ج.م (${info.discount}٪)</small>` : ''}</div>`;
   }
@@ -106,7 +112,7 @@
     }
     return errors;
   }
-  const api={number,format,price,images,safeImage,hex,escape,available,visible,resolve,options,summary,priceHtml,publishedCollections,collectionProducts,parseCatalog,validate};
+  const api={number,format,price,images,safeImage,hex,escape,available,visible,resolve,options,summary,comparePrice,priceHtml,publishedCollections,collectionProducts,parseCatalog,validate};
   root.KingCatalog=api;
   if (typeof module !== 'undefined') module.exports=api;
 })(typeof window !== 'undefined' ? window : globalThis);
