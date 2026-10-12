@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>المجموعات — الكينج ستور</title>
+<meta name="description" content="ليستة المجموعات محدّثة يومياً — Apple, Samsung, Xiaomi, Oppo والمزيد. أسعار الجملة والقطاعي بضمان معتمد من ٦ أكتوبر." />
+<meta name="theme-color" content="#0A0A0A" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://elking-store.com/new.html" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:site_name" content="الكينج ستور" />
+<meta property="og:title" content="المجموعات — الكينج ستور" />
+<meta property="og:description" content="ليستة المجموعات محدّثة يومياً بأسعار جملة وقطاعي." />
+<meta property="og:image" content="https://elking-store.com/elking-logo.png" />
+<meta property="og:url" content="https://elking-store.com/new.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="المجموعات — الكينج ستور" />
+<meta name="twitter:image" content="https://elking-store.com/elking-logo.png" />
+<link rel="icon" type="image/png" href="elking-logo.png" />
+<link rel="apple-touch-icon" href="elking-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { gold: { DEFAULT: '#D4AF37', light: '#E8C766', dark: '#A8862B', soft: '#F4E4A6' }, ink: '#0A0A0A', cream: '#FAF8F3', wagreen: '#25D366' } } } }
+</script>
+<style>
+  html, body { font-family: 'Cairo', system-ui, sans-serif; background:#FAF8F3; color:#0A0A0A; }
+  .nav-link { position: relative; }
+  .nav-link::after { content:''; position:absolute; bottom:-6px; right:0; height:2px; width:0; background:#D4AF37; transition: width .3s ease; }
+  .nav-link:hover::after, .nav-link.active::after { width:100%; }
+  .pulse-ring::before { content:''; position:absolute; inset:-6px; border-radius:9999px; border: 2px solid #25D366; opacity:.6; animation: pr 1.8s cubic-bezier(0.4,0,0.6,1) infinite; }
+  .pulse-ring::after { content:''; position:absolute; inset:-12px; border-radius:9999px; border: 2px solid #25D366; opacity:.3; animation: pr 1.8s cubic-bezier(0.4,0,0.6,1) infinite .4s; }
+  @keyframes pr { 0%{transform:scale(.9);opacity:.7} 100%{transform:scale(1.5);opacity:0} }
+  .row { transition: background .15s ease, border-color .15s ease; }
+  .row:hover { background: #FFFDF5; }
+  .row:hover .row-name { color: #A8862B; }
+  .row:hover .row-img { transform: scale(1.06); }
+  .row-img { transition: transform .35s ease; }
+  .filter-chip { transition: all .15s ease; }
+  .filter-chip.active { background:#0A0A0A; color:#D4AF37; border-color:#0A0A0A; }
+  .sale-strip { background-color:#0A0A0A; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='none' stroke='%23D4AF37' stroke-opacity='0.10' stroke-width='1'><path d='M0 30 L30 0 L60 30 L30 60 Z'/></g></svg>"); }
+  .num-en { font-family: 'Inter', system-ui; font-feature-settings: 'tnum'; }
+</style>
+<link rel="stylesheet" href="store.css?v=9" />
+</head>
+<body class="bg-cream text-ink">
+<div id="layout-header"></div>
+<main class="max-w-7xl mx-auto px-6 py-12"><nav class="mb-6"><a href="index.html">الرئيسية</a> · <a href="collections.html">المجموعات</a></nav><h1 id="collectionsTitle" class="text-3xl font-black mb-8">المجموعات</h1><div id="collectionsContent"></div></main><div id="layout-footer"></div>
+<script src="products.js?v=9"></script><script src="catalog.js?v=9"></script><script src="card.js?v=9"></script><script src="layout.js?v=9"></script><script src="collections.js?v=9"></script></body></html>

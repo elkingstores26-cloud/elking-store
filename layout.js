@@ -6,6 +6,7 @@
   const cur = document.currentScript?.dataset.active || '';
   const links = [
     { href: 'index.html', label: 'الرئيسية', key: 'home' },
+    { href: 'collections.html', label: 'المجموعات', key: 'collections' },
     { href: 'new.html', label: 'جديد', key: 'new' },
     { href: 'used.html', label: 'مستعمل', key: 'used' },
     { href: 'accessories.html', label: 'إكسسوارات', key: 'acc' },
@@ -51,6 +52,7 @@
       <a href="${wa}" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark transition px-5 py-2.5 rounded-full font-bold text-ink" style="box-shadow:0 10px 30px -10px rgba(212,175,55,0.55)">${waSvg} اطلب الآن</a>
     </div>
   </div>
+<nav class="store-mobile-nav" aria-label="تصفح المتجر">${links.map(l=>`<a href="${l.href}">${l.label}</a>`).join('')}</nav>
 </header>`;
 
   const footerHtml = `
@@ -69,7 +71,8 @@
         <div class="text-white text-[14px] font-extrabold mb-5">روابط سريعة</div>
         <ul class="space-y-3 text-[14px]">
           <li><a href="index.html" class="hover:text-gold transition">الرئيسية</a></li>
-          <li><a href="new.html" class="hover:text-gold transition">موبايلات جديدة</a></li>
+          <li><a href="collections.html" class="hover:text-gold">المجموعات</a></li>
+      <li><a href="new.html" class="hover:text-gold transition">موبايلات جديدة</a></li>
           <li><a href="used.html" class="hover:text-gold transition">موبايلات مستعملة</a></li>
           <li><a href="accessories.html" class="hover:text-gold transition">إكسسوارات</a></li>
         </ul>

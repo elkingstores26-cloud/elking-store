@@ -45,6 +45,7 @@
   .sale-strip { background-color:#0A0A0A; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='none' stroke='%23D4AF37' stroke-opacity='0.10' stroke-width='1'><path d='M0 30 L30 0 L60 30 L30 60 Z'/></g></svg>"); }
   .num-en { font-family: 'Inter', system-ui; font-feature-settings: 'tnum'; }
 </style>
+<link rel="stylesheet" href="store.css?v=9" />
 </head>
 <body class="bg-cream text-ink">
 
@@ -125,12 +126,13 @@
 
 <div id="layout-footer"></div>
 
-<script src="products.js?v=7"></script>
-<script src="layout.js?v=7" data-active="used"></script>
+<script src="products.js?v=9"></script>
+<script src="catalog.js?v=9"></script>
+<script src="layout.js?v=9" data-active="used"></script>
 <script>
 (function () {
   const CATEGORY = 'used';
-  const items = window.ELKING_PRODUCTS.filter(p => p.cat === CATEGORY);
+  const items = window.ELKING_PRODUCTS.filter(p => KingCatalog.visible(p) && p.cat === CATEGORY);
   const wa = (p) => 'https://wa.me/201017955559?text=' + encodeURIComponent('السلام عليكم، عايز ' + p.name + ' (' + p.storage + ') — ' + p.price + ' ج.م');
 
   let activeBrand = 'all';
@@ -145,7 +147,7 @@
   // Brand filters
   const brands = ['الكل', ...new Set(items.map(p => p.brand))];
   const fb = document.getElementById('brandFilters');
-  fb.innerHTML = brands.map((b,i) => `<button data-b="${i===0?'all':b}" class="filter-chip ${i===0?'active':''} border border-black/10 bg-cream rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap hover:border-gold">${b}</button>`).join('');
+  fb.innerHTML = brands.map((b,i) => `<button data-b="${i===0?'all':KingCatalog.escape(b)}" class="filter-chip ${i===0?'active':''} border border-black/10 bg-cream rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap hover:border-gold">${KingCatalog.escape(b)}</button>`).join('');
   fb.addEventListener('click', e => {
     const btn = e.target.closest('button'); if(!btn) return;
     fb.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
@@ -163,7 +165,8 @@
   }
 
   function row(p) {
-    const outOfStock = p.inStock === false;
+    const info = KingCatalog.summary(p);
+    const outOfStock = !info.inStock;
     const extraCell = outOfStock
       ? `<div class="md:col-span-2 md:text-center text-[13px] flex md:block items-center gap-2">
            <div class="md:hidden text-black/40 text-[11px]">الحالة:</div>
@@ -179,7 +182,7 @@
              <div class="md:hidden text-black/40 text-[11px]">الحالة:</div>
              <div class="inline-flex items-center gap-1 text-gold-dark font-bold text-[12px]"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>متوفر · جديد</div>
            </div>`);
-    const dpct = pct(p);
+    p = {...p, name:KingCatalog.escape(p.name), brand:KingCatalog.escape(p.brand), storage:KingCatalog.escape(p.storage), color:KingCatalog.escape(p.color), description:KingCatalog.escape(p.description), battery:KingCatalog.escape(p.battery), condition:KingCatalog.escape(p.condition), img:KingCatalog.escape(KingCatalog.images(info.view)[0] || "elking-logo.png"), colorHex:KingCatalog.hex(p.colorHex)};
 
     return `
       <a href="product.html?id=${p.id}" class="row block px-3 md:px-5 py-3.5 md:py-4 ${outOfStock ? 'opacity-60' : ''}">
@@ -207,25 +210,8 @@
           ${extraCell}
           <!-- price + WA -->
           <div class="col-span-3 md:col-span-2 md:text-end">
-            ${dpct > 0 ? `
-              <div class="md:text-end">
-                <div class="flex md:justify-end items-baseline gap-1.5">
-                  <span class="text-[12px] text-black/35 line-through num-en">${p.originalPrice}</span>
-                  <span class="inline-block bg-red-600 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded">${dpct}٪</span>
-                </div>
-                <div class="flex md:justify-end items-baseline gap-1">
-                  <span class="text-[18px] md:text-[20px] font-black text-red-600 num-en leading-none">${p.price}</span>
-                  <span class="text-[11px] font-bold text-black/55">ج.م</span>
-                </div>
-              </div>` : `
-              <div class="flex md:flex-col items-baseline md:items-end gap-1 md:gap-0">
-                <span class="text-[18px] md:text-[20px] font-black text-ink num-en leading-none">${p.price}</span>
-                <span class="text-[11px] font-bold text-black/55">ج.م</span>
-              </div>`}
-            <span role="button" onclick="event.preventDefault();event.stopPropagation();window.open('${wa(p)}','_blank')" class="cursor-pointer mt-2 md:mt-2 inline-flex items-center gap-1 bg-wagreen hover:bg-[#1ea855] text-white font-bold px-3 py-1.5 rounded-full text-[12px] transition">
-              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487 2.981 1.286 2.981.857 3.518.803.538-.054 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
-              اطلب
-            </span>
+            ${KingCatalog.priceHtml(info)}
+            <span class="inline-block mt-2 text-gold-dark font-bold text-[12px]">التفاصيل والألوان ←</span>
           </div>
         </div>
       </a>`;
@@ -235,7 +221,7 @@
     let list = items.slice();
     if (activeBrand !== 'all') list = list.filter(p => p.brand === activeBrand);
     if (q) list = list.filter(p => (p.name + ' ' + p.storage + ' ' + p.brand).toLowerCase().includes(q));
-    const num = p => parseFloat(String(p.price).replace(/,/g,''));
+    const num = p => KingCatalog.summary(p).current ?? Infinity;
     if (sort === 'low') list.sort((a,b) => num(a) - num(b));
     if (sort === 'high') list.sort((a,b) => num(b) - num(a));
     if (sort === 'az') list.sort((a,b) => a.name.localeCompare(b.name, 'ar'));

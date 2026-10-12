@@ -187,6 +187,7 @@
     background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
   }
 </style>
+<link rel="stylesheet" href="store.css?v=9" />
 </head>
 <body class="bg-cream text-ink antialiased">
 
@@ -232,7 +233,7 @@
     </a>
 
     <!-- Nav -->
-    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-semibold text-black/75">
+    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-semibold text-black/75"><a href="collections.html" class="nav-link">المجموعات</a>
       <a href="index.html" class="nav-link active text-ink">الرئيسية</a>
       <a href="new.html" class="nav-link">جديد</a>
       <a href="used.html" class="nav-link">مستعمل</a>
@@ -255,6 +256,7 @@
       </a>
     </div>
   </div>
+<nav class="store-mobile-nav" aria-label="تصفح المتجر"><a href="new.html">جديد</a><a href="used.html">مستعمل</a><a href="accessories.html">إكسسوارات</a><a href="collections.html">المجموعات</a></nav>
 </header>
 
 <!-- HERO -->
@@ -500,6 +502,7 @@
 </section>
 
 <!-- BRANDS -->
+<section hidden class="max-w-7xl mx-auto px-6 py-12"><div class="flex justify-between mb-6"><h2 class="text-3xl font-black">مجموعات مختارة</h2><a href="collections.html">كل المجموعات ←</a></div><div id="featuredCollections" class="collection-grid"></div></section>
 <section id="brands" class="py-14 md:py-20 bg-cream border-y border-black/5 reveal">
   <div class="max-w-7xl mx-auto px-5 md:px-6">
     <div class="text-center mb-8 md:mb-12">
@@ -895,7 +898,8 @@
         <div class="text-white text-[14px] font-extrabold mb-5 tracking-wide">روابط سريعة</div>
         <ul class="space-y-3 text-[14px]">
           <li><a href="index.html" class="hover:text-gold transition">الرئيسية</a></li>
-          <li><a href="new.html" class="hover:text-gold transition">موبايلات جديدة</a></li>
+          <li><a href="collections.html" class="hover:text-gold">المجموعات</a></li>
+<li><a href="new.html" class="hover:text-gold transition">موبايلات جديدة</a></li>
           <li><a href="used.html" class="hover:text-gold transition">موبايلات مستعملة</a></li>
           <li><a href="accessories.html" class="hover:text-gold transition">إكسسوارات</a></li>
           <li><a href="index.html#brands" class="hover:text-gold transition">الماركات</a></li>
@@ -950,8 +954,10 @@
 </a>
 
 <!-- Product cards renderer -->
-<script src="products.js?v=7"></script>
-<script src="card.js?v=7"></script>
+<script src="products.js?v=9"></script>
+<script src="catalog.js?v=9"></script>
+<script src="card.js?v=9"></script>
+<script src="collections.js?v=9"></script>
 <script>
 (function () {
   // Generate gold particles in the hero
@@ -995,7 +1001,7 @@
   if (dailyLabel) dailyLabel.textContent = 'DAILY LIST · ' + todayEn;
 
   const grid = document.getElementById('grid');
-  const all = window.ELKING_PRODUCTS || [];
+  const all = (window.ELKING_PRODUCTS || []).filter(KingCatalog.visible);
   const filterBtns = document.querySelectorAll('#offersFilters [data-filter]');
 
   function render(filter) {
