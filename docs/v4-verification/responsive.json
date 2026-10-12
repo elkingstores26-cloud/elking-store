@@ -1,0 +1,610 @@
+[
+  {
+    "screen": "نظرة عامة",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "المنتجات",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "المخزون والتعبئة",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "قائمة التجار",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "مراجعة الكتالوج",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "الماركات والموديلات",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "نظرة عامة",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "المنتجات",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "المخزون والتعبئة",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "قائمة التجار",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "مراجعة الكتالوج",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "الماركات والموديلات",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "نظرة عامة",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "المنتجات",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "المخزون والتعبئة",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "قائمة التجار",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "مراجعة الكتالوج",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "الماركات والموديلات",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "نظرة عامة",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "المنتجات",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "المخزون والتعبئة",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "قائمة التجار",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "مراجعة الكتالوج",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "الماركات والموديلات",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "نظرة عامة",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "المنتجات",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "المخزون والتعبئة",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "قائمة التجار",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "مراجعة الكتالوج",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "الماركات والموديلات",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "نظرة عامة",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "المنتجات",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "المخزون والتعبئة",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "قائمة التجار",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "مراجعة الكتالوج",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "الماركات والموديلات",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "نظرة عامة",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "المنتجات",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "المخزون والتعبئة",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "قائمة التجار",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "مراجعة الكتالوج",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "الماركات والموديلات",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "نظرة عامة",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "المنتجات",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "المخزون والتعبئة",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "قائمة التجار",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "مراجعة الكتالوج",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "الماركات والموديلات",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "1 هوية المنتج",
+    "target": 320,
+    "modalOverflow": false,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "2 الألوان والأسعار",
+    "target": 320,
+    "modalOverflow": false,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "3 الصور",
+    "target": 320,
+    "modalOverflow": false,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "4 المراجعة",
+    "target": 320,
+    "modalOverflow": false,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "1 هوية المنتج",
+    "target": 360,
+    "modalOverflow": false,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "2 الألوان والأسعار",
+    "target": 360,
+    "modalOverflow": false,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "3 الصور",
+    "target": 360,
+    "modalOverflow": false,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "4 المراجعة",
+    "target": 360,
+    "modalOverflow": false,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "1 هوية المنتج",
+    "target": 375,
+    "modalOverflow": false,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "2 الألوان والأسعار",
+    "target": 375,
+    "modalOverflow": false,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "3 الصور",
+    "target": 375,
+    "modalOverflow": false,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "4 المراجعة",
+    "target": 375,
+    "modalOverflow": false,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "1 هوية المنتج",
+    "target": 390,
+    "modalOverflow": false,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "2 الألوان والأسعار",
+    "target": 390,
+    "modalOverflow": false,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "3 الصور",
+    "target": 390,
+    "modalOverflow": false,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "4 المراجعة",
+    "target": 390,
+    "modalOverflow": false,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "1 هوية المنتج",
+    "target": 430,
+    "modalOverflow": false,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "2 الألوان والأسعار",
+    "target": 430,
+    "modalOverflow": false,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "3 الصور",
+    "target": 430,
+    "modalOverflow": false,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "4 المراجعة",
+    "target": 430,
+    "modalOverflow": false,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "1 هوية المنتج",
+    "target": 768,
+    "modalOverflow": false,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "2 الألوان والأسعار",
+    "target": 768,
+    "modalOverflow": false,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "3 الصور",
+    "target": 768,
+    "modalOverflow": false,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "4 المراجعة",
+    "target": 768,
+    "modalOverflow": false,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "1 هوية المنتج",
+    "target": 1024,
+    "modalOverflow": false,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "2 الألوان والأسعار",
+    "target": 1024,
+    "modalOverflow": false,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "3 الصور",
+    "target": 1024,
+    "modalOverflow": false,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "4 المراجعة",
+    "target": 1024,
+    "modalOverflow": false,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "1 هوية المنتج",
+    "target": 1440,
+    "modalOverflow": false,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "2 الألوان والأسعار",
+    "target": 1440,
+    "modalOverflow": false,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "3 الصور",
+    "target": 1440,
+    "modalOverflow": false,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "4 المراجعة",
+    "target": 1440,
+    "modalOverflow": false,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "Smart View",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "Classic View",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "screen": "Smart View",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "Classic View",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "screen": "Smart View",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "Classic View",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "screen": "Smart View",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "Classic View",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "screen": "Smart View",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "Classic View",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "screen": "Smart View",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "Classic View",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "screen": "Smart View",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "Classic View",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "screen": "Smart View",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "screen": "Classic View",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "files": [
+    "products.js",
+    "smart-list-data.json"
+  ],
+  "catalog": "// El King Store \u2014 shared product catalog\nwindow.ELKING_PRODUCTS = [\n  {\n    \"id\": 3,\n    \"cat\": \"new\",\n    \"name\": \"QA V4 Phone \u2014 \u0646\u0633\u062e\u0629\",\n    \"storage\": \"\",\n    \"color\": \"\",\n    \"colorHex\": \"#0a0a0a\",\n    \"brand\": \"Apple\",\n    \"price\": \"\",\n    \"originalPrice\": \"\",\n    \"description\": \"\",\n    \"img\": \"\",\n    \"imgs\": [],\n    \"featured\": false,\n    \"variants\": [\n      {\n        \"storage\": \"256GB\",\n        \"color\": \"\u0623\u0633\u0648\u062f\",\n        \"ram\": \"\",\n        \"id\": \"18895bbb-561f-4df4-9aa1-3953345fbfc3\",\n        \"price\": \"12000\",\n        \"originalPrice\": \"\",\n        \"stock\": \"\",\n        \"sku\": \"\",\n        \"inStock\": false,\n        \"active\": true,\n        \"useBaseImages\": false,\n        \"imgs\": []\n      },\n      {\n        \"storage\": \"256GB\",\n        \"color\": \"\u0630\u0647\u0628\u064a\",\n        \"ram\": \"\",\n        \"id\": \"6f17cf85-b581-450b-af2c-ec7ae7c3452d\",\n        \"price\": \"\",\n        \"originalPrice\": \"\",\n        \"stock\": \"\",\n        \"sku\": \"\",\n        \"inStock\": false,\n        \"active\": true,\n        \"useBaseImages\": false,\n        \"imgs\": []\n      },\n      {\n        \"storage\": \"512GB\",\n        \"color\": \"\u0623\u0633\u0648\u062f\",\n        \"ram\": \"\",\n        \"id\": \"482da7f8-3ffa-45c2-acb4-96be34caee87\",\n        \"price\": \"\",\n        \"originalPrice\": \"\",\n        \"stock\": \"\",\n        \"sku\": \"\",\n        \"inStock\": false,\n        \"active\": true,\n        \"useBaseImages\": false,\n        \"imgs\": []\n      },\n      {\n        \"storage\": \"512GB\",\n        \"color\": \"\u0630\u0647\u0628\u064a\",\n        \"ram\": \"\",\n        \"id\": \"4071e17b-e71c-4b2e-803e-2a6499ae4b90\",\n        \"price\": \"\",\n        \"originalPrice\": \"\",\n        \"stock\": \"\",\n        \"sku\": \"\",\n        \"inStock\": false,\n        \"active\": true,\n        \"useBaseImages\": false,\n        \"imgs\": []\n      }\n    ],\n    \"inStock\": false,\n    \"status\": \"draft\",\n    \"battery\": \"\",\n    \"condition\": \"QA condition\",\n    \"sku\": \"\",\n    \"stock\": \"\",\n    \"dealerNote\": \"\"\n  },\n  {\n    \"id\": 2,\n    \"cat\": \"new\",\n    \"name\": \"QA V4 Phone\",\n    \"storage\": \"\",\n    \"color\": \"\",\n    \"colorHex\": \"#0a0a0a\",\n    \"brand\": \"Apple\",\n    \"price\": \"\",\n    \"originalPrice\": \"\",\n    \"description\": \"\",\n    \"img\": \"\",\n    \"imgs\": [],\n    \"featured\": false,\n    \"variants\": [\n      {\n        \"storage\": \"256GB\",\n        \"color\": \"\u0623\u0633\u0648\u062f\",\n        \"ram\": \"\",\n        \"id\": \"8036929b-3cca-451f-84f1-35b96f0074da\",\n        \"price\": \"12000\",\n        \"originalPrice\": \"\",\n        \"stock\": \"2\",\n        \"sku\": \"\",\n        \"inStock\": false,\n        \"active\": true,\n        \"useBaseImages\": false,\n        \"imgs\": []\n      },\n      {\n        \"storage\": \"256GB\",\n        \"color\": \"\u0630\u0647\u0628\u064a\",\n        \"ram\": \"\",\n        \"id\": \"75416254-b3e2-4cd9-93c3-7dcf6a0b51bb\",\n        \"price\": \"\",\n        \"originalPrice\": \"\",\n        \"stock\": \"\",\n        \"sku\": \"\",\n        \"inStock\": false,\n        \"active\": true,\n        \"useBaseImages\": false,\n        \"imgs\": []\n      },\n      {\n        \"storage\": \"512GB\",\n        \"color\": \"\u0623\u0633\u0648\u062f\",\n        \"ram\": \"\",\n        \"id\": \"ca6865d0-e3f0-48d6-a1fb-f376a0ea8453\",\n        \"price\": \"\",\n        \"originalPrice\": \"\",\n        \"stock\": \"\",\n        \"sku\": \"\",\n        \"inStock\": false,\n        \"active\": true,\n        \"useBaseImages\": false,\n        \"imgs\": []\n      },\n      {\n        \"storage\": \"512GB\",\n        \"color\": \"\u0630\u0647\u0628\u064a\",\n        \"ram\": \"\",\n        \"id\": \"5b7ca100-8f45-4587-9d91-993d375d3720\",\n        \"price\": \"\",\n        \"originalPrice\": \"\",\n        \"stock\": \"\",\n        \"sku\": \"\",\n        \"inStock\": false,\n        \"active\": true,\n        \"useBaseImages\": false,\n        \"imgs\": []\n      }\n    ],\n    \"inStock\": false,\n    \"status\": \"draft\",\n    \"battery\": \"\",\n    \"condition\": \"QA condition\",\n    \"sku\": \"\",\n    \"stock\": \"\",\n    \"dealerNote\": \"\"\n  },\n  {\n    \"id\": 1,\n    \"cat\": \"new\",\n    \"name\": \"QA baseline phone\",\n    \"brand\": \"King\",\n    \"price\": \"60000\",\n    \"originalPrice\": \"65000\",\n    \"color\": \"Black\",\n    \"colorHex\": \"#111111\",\n    \"stock\": 3,\n    \"sku\": \"BLACK\",\n    \"imgs\": [\n      \"images/products/p237_0_47n7em.jpg\"\n    ],\n    \"img\": \"images/products/p237_0_47n7em.jpg\",\n    \"variants\": [],\n    \"description\": \"\",\n    \"featured\": false,\n    \"condition\": \"QA condition\"\n  }\n];\nwindow.ELKING_COLLECTIONS = [];\nwindow.ELKING_BRAND = {\"whatsapp\":\"201017955559\"};\n",
+  "smartList": {
+    "version": 1,
+    "publishedAt": "2026-10-12T20:26:25.411Z",
+    "items": [
+      {
+        "name": "QA Independent Pro",
+        "brand": "QA Apple",
+        "kind": "new",
+        "section": "",
+        "condition": "",
+        "notes": "",
+        "id": "7a2c3a2f-3f82-4f40-9856-3880dca392ed",
+        "storage": "256GB",
+        "color": "Black",
+        "price": "12345",
+        "availability": "unknown",
+        "archived": false
+      },
+      {
+        "name": "QA Independent Pro",
+        "brand": "QA Apple",
+        "kind": "new",
+        "section": "",
+        "condition": "",
+        "notes": "",
+        "id": "c537fbb5-653a-4d31-a710-d18d4fe7280c",
+        "storage": "256GB",
+        "color": "Gold",
+        "price": "12345",
+        "availability": "unknown",
+        "archived": false
+      },
+      {
+        "name": "QA Independent Pro",
+        "brand": "QA Apple",
+        "kind": "new",
+        "section": "",
+        "condition": "",
+        "notes": "",
+        "id": "5bd45af8-bca7-4478-a6aa-968c91014c4b",
+        "storage": "512GB",
+        "color": "Black",
+        "price": "12345",
+        "availability": "unknown",
+        "archived": false
+      },
+      {
+        "name": "QA Independent Pro",
+        "brand": "QA Apple",
+        "kind": "new",
+        "section": "",
+        "condition": "",
+        "notes": "",
+        "id": "af8b0733-ecff-4cb8-a433-ffc7fa60aaf0",
+        "storage": "512GB",
+        "color": "Gold",
+        "price": "12345",
+        "availability": "unknown",
+        "archived": false
+      }
+    ]
+  }
+}

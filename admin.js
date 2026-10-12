@@ -99,6 +99,7 @@
   function toast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
+    const imageStatus=document.getElementById('v4ImageStatus');if(imageStatus)imageStatus.textContent=msg;
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 1800);
   }
@@ -111,6 +112,7 @@
   // which keeps each image under ~60 KB while still looking sharp on product pages.
   function fileToCompressedDataURL(file) {
     return new Promise((resolve, reject) => {
+      if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)||file.size>20*1024*1024){reject(new Error('اختر JPG / PNG / WebP أصغر من 20MB'));return;}
       const r = new FileReader();
       r.onload = e => {
         const im = new Image();
@@ -168,6 +170,7 @@
 
   function rowEl(r) {
     const tr = document.createElement('tr');
+    tr.dataset.productId=String(r.id);
     tr.className = 'border-b border-black/5 hover:bg-cream/40 cursor-pointer';
     tr.draggable = true;
     const img = (r.imgs && r.imgs[0]) || r.img || '';
@@ -229,6 +232,7 @@
   }
 
   function renderTable() {
+    window.KingV4?.refresh();
     renderQuickEntry();
     const tbody = document.getElementById('rows');
     tbody.innerHTML = '';
@@ -334,7 +338,9 @@
     box.querySelectorAll('[data-vd]').forEach(btn => {
       btn.addEventListener('click', () => {
         const i = parseInt(btn.dataset.vd, 10);
+        if(!confirm('إزالة هذا الاختيار من المسودة؟ معرّفات الخيارات الأخرى لن تتغير.'))return;
         draftVariants.splice(i, 1);
+        window.KingV4?.markEditorDirty();
         renderVariantList();
       });
     });
@@ -351,11 +357,11 @@
         toast(`جاري ضغط ${files.length} صورة…`);
         const urls = [];
         for (const f of files) {
-          try { urls.push(await fileToCompressedDataURL(f)); } catch(e) {toast('فشل رفع الصورة: '+f.name);}
+          try { urls.push(await fileToCompressedDataURL(f));toast(`تجهيز الصور ${urls.length}/${files.length}`); } catch(e) {toast('فشل رفع الصورة: '+f.name);}
         }
         uploadsPending--;
         if(!draftVariants.includes(target)) return;
-        target.imgs=target.imgs.concat(urls);
+        target.imgs=target.imgs.concat(urls);window.KingV4?.markEditorDirty();
         toast(urls.length ? `تم رفع ${urls.length} من ${files.length} صورة للون` : 'فشل رفع الصور');
         input.value = '';
         renderVariantList();
@@ -372,6 +378,7 @@
       });
     });
   }
+  document.getElementById('m_variants').addEventListener('input',()=>window.KingV4?.markEditorDirty());
   document.getElementById('m_addVariant')?.addEventListener('click', () => {
     draftVariants.push({ id: crypto.randomUUID(), color: '', colorHex: '#0A0A0A', price: '', originalPrice: '', imgs: [], inStock:false, useBaseImages:false });
     renderVariantList();
@@ -407,7 +414,7 @@
     document.getElementById('m_brand').value = r.brand || '';
     document.getElementById('m_price').value = r.price || '';
     document.getElementById('m_originalPrice').value = r.originalPrice || '';
-    draftVariants = Array.isArray(r.variants) ? JSON.parse(JSON.stringify(r.variants)) : [];
+    draftVariants = Array.isArray(r.variants) ? JSON.parse(JSON.stringify(r.variants)).map((v,i)=>({...v,id:v.id||`variant-${i}`})) : [];
     renderVariantList();
     document.getElementById('m_description').value = r.description || '';
     document.getElementById('m_battery').value = r.battery || '';
@@ -419,15 +426,18 @@
     syncCatBadge();
     syncUsedFields();
     renderImgGrid();
+    window.KingV4?.editorOpened();
     modalReturnFocus=document.activeElement;
     document.getElementById('editModal').classList.add('show');
     document.body.style.overflow = 'hidden';
-    setTimeout(() => document.getElementById('m_name').focus(), 50);
+    setTimeout(() => {if(!document.getElementById('editModal').contains(document.activeElement))document.getElementById('m_name').focus();}, 50);
   }
 
   function closeModal() {
+    if(window.KingV4?.isEditorDirty()&&!confirm('تجاهل التغييرات غير المحفوظة في المحرر؟'))return;
     document.getElementById('editModal').classList.remove('show');
     document.body.style.overflow = '';
+    window.KingV4?.editorClosed();
     editing = null;
     draftImgs = [];
     if(modalReturnFocus?.isConnected)modalReturnFocus.focus();
@@ -491,7 +501,7 @@
         const to = parseInt(cell.dataset.i,10);
         if (from === to) return;
         const [m] = draftImgs.splice(from, 1);
-        draftImgs.splice(to, 0, m);
+        draftImgs.splice(to, 0, m);window.KingV4?.markEditorDirty();
         renderImgGrid();
       });
     });
@@ -518,7 +528,7 @@
             toast('فشل قراءة الصور — تأكد إنها JPG أو PNG');
           } else {
             if(editing!==imageOwner) return;
-            draftImgs = draftImgs.concat(urls);
+            draftImgs = draftImgs.concat(urls);window.KingV4?.markEditorDirty();
             renderImgGrid();
             const skipped = files.length - urls.length;
             toast(skipped > 0
@@ -565,10 +575,11 @@
     const v = (val == null || val === '' || val === 1 || val === '1' || val === true) ? '1' : '0';
     document.getElementById('m_inStock').value = v;
     document.querySelectorAll('#m_stockToggle .stock-opt').forEach(el => {
-      el.classList.toggle('active', el.dataset.stock === v);
+      el.classList.toggle('active', el.dataset.stock === v);el.setAttribute('aria-pressed',String(el.dataset.stock===v));
     });
   }
   document.querySelectorAll('#m_stockToggle .stock-opt').forEach(el => {
+    el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();el.click();}});
     el.addEventListener('click', () => syncStockToggle(el.dataset.stock));
   });
 
@@ -602,6 +613,7 @@
     const assigned=new Set([...document.querySelectorAll('[data-collection-id]:checked')].map(el=>el.dataset.collectionId));
     collections.forEach(c=>{c.productIds=c.productIds || [];if(!assigned.has(c.id))c.productIds=c.productIds.filter(id=>String(id)!==String(candidate.id));else if(!c.productIds.some(id=>String(id)===String(candidate.id)))c.productIds.push(candidate.id);});
     if(!persist()) {rows=before.products;collections=before.collections;editing=rows.find(p=>String(p.id)===String(candidate.id)) || editing;return;}
+    window.KingV4?.editorClosed();
     renderTable();renderCollections();closeModal();toast('تم حفظ المسودة — انشر لتحديث الموقع');
   });
 
@@ -612,7 +624,7 @@
     rows=rows.filter(p=>p.id!==id);
     collections.forEach(c=>{c.productIds=(c.productIds || []).filter(pid=>String(pid)!==String(id));});
     if(!persist()){rows=before.products;collections=before.collections;editing=rows.find(p=>p.id===id);return;}
-    renderTable();renderCollections();closeModal();toast('تم الحذف من المسودة');
+    window.KingV4?.editorClosed();renderTable();renderCollections();closeModal();toast('تم الحذف من المسودة');
   });
 
   // ===== Toolbar / global actions =====
@@ -781,6 +793,7 @@
   async function publishNow() {
     if(publishing) return;
     if(uploadsPending) {toast('انتظر اكتمال رفع الصور');return;}
+    if(editing){toast('احفظ محرر المنتج أو أغلقه قبل النشر');return;}
     if(collectionDrafts.size || quickEdits.size){alert('احفظ تعديلات المجموعات والتعبئة السريعة في المسودة قبل النشر.');return;}
     const s=getSettings();
     if(!s.token || !s.repo) {openSettings();return;}
@@ -788,7 +801,7 @@
     if(errors.length) {alert('راجع البيانات قبل النشر:\n'+errors.join('\n'));return;}
     if(!baseCatalog) {alert('المسودة القديمة محفوظة. نزّلها أولاً ثم حمّل النسخة المنشورة وأعد تطبيق تعديلاتك لتجنب الكتابة فوق عمل أحدث.');return;}
     if(!persist()) return;
-    publishing=true;
+    publishing=true;window.KingV4?.publication('publishing');
     const controls=[...document.querySelectorAll('button,input,select,textarea')].map(el=>[el,el.disabled]);
     controls.forEach(([el])=>el.disabled=true);
     const button=document.getElementById('publishBtn'), old=button.innerHTML;
@@ -805,12 +818,12 @@
       if(!response.ok) throw new Error(response.status===409?'حدث تعديل متزامن. لم نكتب فوقه.':'فشل نشر الكتالوج: '+response.status);
       const verified=await remoteCatalog(s);
       if(!same(verified.catalog,snapshot())) throw new Error('أُرسل النشر لكن تعذّر التحقق من محتواه. احتفظ بالمسودة وراجع GitHub.');
-      baseCatalog=clone(snapshot());publishing=false;persist(false);
+      baseCatalog=clone(snapshot());publishing=false;persist(false);window.KingV4?.publication('published');
       renderTable();renderCollections();toast('تم التحقق من الحفظ في GitHub. ظهور التحديث ينتظر اكتمال نشر الموقع.');
     } catch(error) {
       // Keep inline images usable when an upload or the final commit fails.
       rows=before.products;collections=before.collections;
-      alert(error.message);
+      window.KingV4?.publication('failed',error.message);alert(error.message);
     } finally {
       publishing=false;controls.forEach(([el,disabled])=>el.disabled=disabled);button.innerHTML=old;
     }
@@ -822,7 +835,7 @@
     if (!confirm('تحميل آخر نسخة من الموقع لايف؟ كل التعديلات اللي معملتش "نشر" هتنمسح.')) return;
     const btn = document.getElementById('reloadBtn');
     const orig = btn.innerHTML;
-    btn.innerHTML = '⏳ بنحمّل…';
+    btn.innerHTML = 'جارٍ التحميل…';
     try {
       const fresh=await fetchServerCatalog();
       baseCatalog=clone(fresh);rows=fresh.products.map(normalize);collections=fresh.collections;
@@ -852,6 +865,7 @@
     document.getElementById('s_branch').value = s.branch || 'main';
     document.getElementById('s_token').value = s.token || '';
     document.getElementById('s_status').classList.add('hidden');
+    window.KingV4?.editorOpened();
     modalReturnFocus=document.activeElement;
     document.getElementById('settingsModal').classList.add('show');
     document.getElementById('s_repo').focus();
@@ -894,7 +908,7 @@
       token: document.getElementById('s_token').value.trim(),
     };
     if (!s.repo || !s.token) { showStatus(false, 'املا الـ Repo والـ Token الأول'); return; }
-    showStatus(true, '⏳ بنجرّب…');
+    showStatus(true, 'جارٍ التحقق…');
     try {
       const url = `https://api.github.com/repos/${s.repo}`;
       const r = await fetch(url, { headers: { 'Authorization': 'Bearer ' + s.token, 'Accept': 'application/vnd.github+json' } });
@@ -912,11 +926,11 @@
     const host=document.getElementById('quickRows');if(!host)return;
     const category=document.getElementById('quickCategory').value;
     const q=document.getElementById('quickSearch').value.trim().toLowerCase();
-    host.innerHTML=rows.filter(p=>(category==='all'||p.cat===category)&&String(p.name+' '+p.id).toLowerCase().includes(q)).flatMap(p=>[p,...(p.variants||[])].map((v,i)=>`<tr data-quick-id="${escHtml(p.id)}" data-quick-index="${i-1}" data-quick-variant="${i?escHtml(v.id||''):''}"><td><button type="button" data-quick-edit>${escHtml(p.name||'بدون اسم')}</button><small>${escHtml(v.color||'الأساسي')} · ${escHtml(v.storage||p.storage||'')} ${p.status==='draft'?'· مسودة':''}</small></td><td><input aria-label="السعر الحالي" data-quick-field="price" inputmode="decimal" value="${escHtml(v.price??'')}" placeholder="${i?'سعر الأساسي':'بالاستعلام'}"/></td><td><input aria-label="قبل الخصم" data-quick-field="originalPrice" inputmode="decimal" value="${escHtml(v.originalPrice??'')}"/></td><td><select aria-label="التوفر" data-quick-field="inStock"><option value="1" ${C.resolve(p,i?v:null).inStock!==false?'selected':''}>متوفر</option><option value="0" ${C.resolve(p,i?v:null).inStock===false?'selected':''}>غير متوفر</option></select><small>${C.available(C.resolve(p,i?v:null))?'ظاهر كمتوفر':'ظاهر غير متوفر (راجع الكمية)'}</small></td><td><input aria-label="المخزون" data-quick-field="stock" inputmode="numeric" value="${escHtml(v.stock??'')}" placeholder="اختياري"/></td></tr>`)).join('');
+    host.innerHTML=rows.filter(p=>(category==='all'||p.cat===category)&&String(p.name+' '+p.id).toLowerCase().includes(q)).flatMap(p=>[p,...(p.variants||[])].map((v,i)=>`<tr data-quick-id="${escHtml(p.id)}" data-quick-index="${i-1}" data-quick-variant="${i?escHtml(v.id||''):''}"><td><button type="button" data-quick-edit>${escHtml(p.name||'بدون اسم')}</button><small>${escHtml(v.color||'الأساسي')} · ${escHtml(v.storage||p.storage||'')} ${p.status==='draft'?'· مسودة':''}</small></td><td><input aria-label="السعر الحالي" data-quick-field="price" inputmode="decimal" value="${escHtml(v.price??'')}" placeholder="${i?'سعر الأساسي':'بالاستعلام'}"/></td><td><input aria-label="قبل الخصم" data-quick-field="originalPrice" inputmode="decimal" value="${escHtml(v.originalPrice??'')}"/></td><td><select aria-label="التوفر" data-quick-field="inStock"><option value="1" ${C.resolve(p,i?v:null).inStock!==false?'selected':''}>متوفر</option><option value="0" ${C.resolve(p,i?v:null).inStock===false?'selected':''}>غير متوفر</option></select><small>${C.available(C.resolve(p,i?v:null))?'ظاهر كمتوفر':'ظاهر غير متوفر (راجع الكمية)'}</small></td><td><input aria-label="المخزون" data-quick-field="stock" inputmode="numeric" value="${escHtml(v.stock??'')}" placeholder="اختياري"/></td><td>${i?'':`<input aria-label="الحالة" data-quick-field="condition" value="${escHtml(p.condition||'')}">`}</td><td>${i?'':`<select aria-label="الظهور" data-quick-field="status">${[['published','جاهز للنشر'],['draft','مسودة'],['archived','مؤرشف']].map(([value,label])=>`<option value="${value}" ${(p.status||'published')===value?'selected':''}>${label}</option>`).join('')}</select>`}</td><td>${i?'':`<select aria-label="إضافة إلى مجموعة" data-quick-field="collection"><option value="">بدون تغيير</option>${collections.map(c=>`<option value="${escHtml(c.id)}">${escHtml(c.title)}</option>`).join('')}</select><small>${collections.filter(c=>(c.productIds||[]).map(String).includes(String(p.id))).map(c=>escHtml(c.title)).join(' · ')}</small>`}</td></tr>`)).join('');
     host.querySelectorAll('[data-quick-field]').forEach(input=>{
       const tr=input.closest('tr'),key=JSON.stringify([tr.dataset.quickId,tr.dataset.quickIndex,input.dataset.quickField,tr.dataset.quickVariant]);
       if(quickEdits.has(key))input.value=quickEdits.get(key);
-      input.oninput=()=>quickEdits.set(key,input.value);
+      input.oninput=()=>{quickEdits.set(key,input.value);document.getElementById('saveStatus').textContent='تغييرات التعبئة غير محفوظة';window.KingV4?.refresh();};
     });
     host.querySelectorAll('[data-quick-edit]').forEach(b=>b.onclick=()=>openModal(rows.find(p=>String(p.id)===b.closest('tr').dataset.quickId)));
   }
@@ -924,16 +938,17 @@
   document.getElementById('quickSearch').oninput=renderQuickEntry;
   document.getElementById('quickSave').onclick=()=>{
     if(publishing)return;
-    const next=clone(rows), changed=new Set();
+    const next=clone(rows),nextCollections=clone(collections), changed=new Set();
     for(const [key,raw] of quickEdits){
       const [id,index,field,variantId]=JSON.parse(key),p=next.find(p=>String(p.id)===id),i=Number(index);
       const v=p&&(i<0?p:variantId?p.variants?.find(v=>v.id===variantId):p.variants?.[i]);
       if(!v){alert('تم تغيير منتج أثناء التعبئة. راجع المدخلات قبل الحفظ.');return;}
+      if(field==='collection'){if(raw){const collection=nextCollections.find(c=>c.id===raw);if(!collection){alert('المجموعة لم تعد موجودة');return;}collection.productIds=collection.productIds||[];if(!collection.productIds.map(String).includes(String(p.id)))collection.productIds.push(p.id);}continue;}
       v[field]=field==='inStock'?raw==='1':raw.trim();changed.add(p);
       if(field==='price'||field==='originalPrice')delete v.salePrice;
     }
     const errors=C.validate([...changed],[]);if(errors.length){alert(errors.join('\n'));return;}
-    const previous=rows;rows=next;if(!persist()){rows=previous;return;}
+    const previous=rows,previousCollections=collections;rows=next;collections=nextCollections;if(!persist()){rows=previous;collections=previousCollections;return;}
     quickEdits.clear();renderTable();toast('تم حفظ الأسعار والتوفر في المسودة — انشر لتحديث الموقع');
   };
 
@@ -1005,6 +1020,7 @@
     if(label&&control)label.htmlFor=control.id;
   });
   document.addEventListener('keydown',event=>{
+    if(document.querySelector('dialog[open]'))return;
     const modal=document.querySelector('.modal-back.show');if(!modal)return;
     if(event.key==='Escape' && modal.id==='settingsModal'){event.preventDefault();closeSettings();return;}
     if(event.key!=='Tab')return;
@@ -1017,6 +1033,20 @@
     if(collectionDrafts.size || quickEdits.size){event.preventDefault();event.returnValue='';}
   });
 
+  window.KingAdmin = {
+    state:()=>clone({...snapshot(),dirty:draftDirty,publishing,base:baseCatalog}),
+    open:id=>openModal(rows.find(p=>String(p.id)===String(id))),
+    editing:()=>editing&&clone(editing), variants:()=>clone(draftVariants),
+    setVariants:list=>{if(publishing||uploadsPending)throw Error('انتظر اكتمال الصور');draftVariants=clone(list);renderVariantList();window.KingV4?.variantTools();},
+    images:()=>draftImgs.slice(),
+    setImages:list=>{draftImgs=list.slice();renderImgGrid();window.KingV4?.markEditorDirty();},
+    compress:async file=>{uploadsPending++;try{return await fileToCompressedDataURL(file);}finally{uploadsPending--;}},
+    patchVariant:(index,key,value)=>{if(draftVariants[index])draftVariants[index][key]=value;},
+    transact:fn=>{if(publishing||uploadsPending||quickEdits.size||collectionDrafts.size)throw Error('احفظ التعديلات المفتوحة أولاً');const before=clone(snapshot());const next=fn(clone(snapshot()));rows=next.products;collections=next.collections;if(!persist()){rows=before.products;collections=before.collections;throw Error('لم يتم حفظ المسودة');}renderTable();renderCollections();},
+    duplicate:id=>{if(publishing) return;const original=rows.find(p=>String(p.id)===String(id));openModal(KingAdminCore.duplicate(original,nextId++));},
+    pending:()=>!!(quickEdits.size||collectionDrafts.size||uploadsPending),
+    toast
+  };
   loadInitial().then(()=>{
     renderTable();
     document.getElementById('saveStatus').textContent='الحفظ مسودة في هذا المتصفح. النشر على GitHub مطلوب لتحديث الموقع.';

@@ -1,0 +1,24 @@
+/* V4 editing rules. No catalog writes or inventory presets. */
+(function(root,factory){if(typeof module==='object')module.exports=factory(require('./catalog'));else root.KingAdminCore=factory(root.KingCatalog);})(typeof window==='object'?window:this,function(C){
+ 'use strict';
+ const BRANDS='Apple,Samsung,Xiaomi,Redmi,POCO,OPPO,realme,HONOR,Huawei,vivo,Infinix,TECNO,Motorola,Nokia,HMD,Google,OnePlus,Nothing,Sony,ASUS,ZTE,nubia,iQOO,Lenovo,TCL,itel,Meizu,Blackview,Doogee,Ulefone,Oukitel,CAT,Fairphone,Sharp'.split(',');
+ const STORAGE=['32GB','64GB','128GB','256GB','512GB','1TB','2TB'],RAM=['4GB','6GB','8GB','12GB','16GB','24GB'];
+ const COLORS=['أسود','أبيض','ذهبي','فضي','أزرق','أخضر','وردي','بنفسجي','أحمر','برتقالي'];
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const norm=x=>String(x||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase();
+ function unique(values){const seen=new Set();return values.map(x=>String(x||'').trim()).filter(x=>x&&!seen.has(norm(x))&&seen.add(norm(x)));}
+ function brands(products=[],library={}){return unique([...(library.recent||[]),...products.map(p=>p.brand),...(library.brands?.length?library.brands:BRANDS)]);}
+ function models(brand,products=[],library={}){return unique([...products.filter(p=>norm(p.brand)===norm(brand)).map(p=>p.name),...(library.models||[]).filter(m=>norm(m.brand)===norm(brand)).map(m=>m.name)]);}
+ function addBrand(library,label){label=String(label||'').trim();if(!label)throw Error('اسم الماركة مطلوب');const next=clone(library);if(brands([],next).some(b=>norm(b)===norm(label)))throw Error('الماركة موجودة بالفعل');next.brands=[...(next.brands?.length?next.brands:BRANDS),label];return next;}
+ function combinations({storages=[],colors=[],ram=''},existing=[],base={},id=()=>crypto.randomUUID()){
+  if(!storages.length||!colors.length)throw Error('اختر سعة ولوناً واحداً على الأقل');
+  if(storages.length*colors.length>100)throw Error('الحد الأقصى 100 اختيار في المرة الواحدة');
+  const key=v=>[norm(v.storage),norm(v.color),norm(v.ram)].join('|'),seen=new Set([base,...existing].map(key));
+  const added=[];for(const storage of unique(storages))for(const color of unique(colors)){const v={storage,color,ram};if(seen.has(key(v)))continue;seen.add(key(v));added.push({...v,id:id(),price:'',originalPrice:'',stock:'',sku:'',inStock:false,active:true,useBaseImages:false,imgs:[]});}return [...clone(existing),...added];
+ }
+ function duplicate(product,id,variantId=()=>crypto.randomUUID()){const p=clone(product);p.id=id;p.name=p.name? p.name+' — نسخة':'';p.status='draft';p.featured=false;p.sku='';p.stock='';p.inStock=false;p.variants=(p.variants||[]).map(v=>({...v,id:variantId(),sku:'',stock:'',inStock:false}));return p;}
+ function bulk(products,ids,patch){const selected=new Set(ids.map(String)),allowed=['status','condition','inStock','price','originalPrice'];if(!selected.size)throw Error('اختر منتجاً واحداً على الأقل');for(const k of Object.keys(patch))if(!allowed.includes(k))throw Error('حقل غير مسموح');const next=clone(products);const changes=[];for(const p of next)if(selected.has(String(p.id))){const before=clone(p);Object.assign(p,patch);if('price'in patch||'originalPrice'in patch)delete p.salePrice;const errors=C.validate([p],[]);if(errors.length)throw Error(errors.join('؛ '));changes.push({id:p.id,name:p.name,before,after:clone(p)});}if(changes.length!==selected.size)throw Error('أحد المنتجات لم يعد موجوداً');return {products:next,changes};}
+ function review(products){return products.flatMap(p=>{let colorIndex=0;const missing=(p.variants||[]).map((v,i)=>({v,i})).filter(({v})=>!String(v.color||'').trim()&&!String(v.storage||'').trim());return C.validate([p],[]).map(error=>{let field='product',variant=-1,current='';if(error.includes('الاسم مطلوب'))field='name';else if(error.includes('اسم اللون أو المساحة')){field='color';variant=missing[colorIndex++]?.i??-1;current='اللون والسعة فارغان';}else if(error.includes('قبل الخصم')){field='originalPrice';const index=[p,...(p.variants||[])].findIndex(v=>C.number(v.originalPrice)!==null&&C.number(v.price)!==null&&C.number(v.originalPrice)<=C.number(v.price));variant=index-1;const item=index>0?p.variants[index-1]:p;current=String(item.originalPrice)+' / الحالي '+String(item.price);}return {id:p.id,name:p.name||'بدون اسم',error,field,variant,current};});});}
+ function smartCombinations(item,storages,colors,id=()=>crypto.randomUUID()){if(!storages.length||!colors.length||storages.length*colors.length>100)throw Error('اختر سعـات وألواناً (بحد أقصى 100)');return unique(storages).flatMap(storage=>unique(colors).map(color=>({...clone(item),id:id(),storage,color,price:'',availability:'unknown',archived:false})));}
+ return {BRANDS,STORAGE,RAM,COLORS,clone,norm,unique,brands,models,addBrand,combinations,duplicate,bulk,review,smartCombinations};
+});

@@ -19,7 +19,7 @@
       if(p.archived!==undefined&&typeof p.archived!=='boolean')errors.push(prefix+': حالة الأرشفة غير صالحة');
     });return errors;
   }
-  function filter(data,{q='',brand='',kind='',available=false}={}){const words=q.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return data.items.filter(p=>!p.archived&&(!available||p.availability==='available')&&(!brand||p.brand===brand)&&(!kind||p.kind===kind)&&words.every(w=>[p.name,p.brand,p.storage,p.color,p.condition,p.notes,p.section].join(' ').toLocaleLowerCase().includes(w)));}
+  function filter(data,{q='',brand='',kind='',storage='',available=false}={}){const words=q.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return data.items.filter(p=>!p.archived&&(!available||p.availability==='available')&&(!brand||p.brand===brand)&&(!kind||p.kind===kind)&&(!storage||p.storage===storage)&&words.every(w=>[p.name,p.brand,p.storage,p.color,p.condition,p.notes,p.section].join(' ').toLocaleLowerCase().includes(w)));}
   const availability=p=>({available:'متوفر',unavailable:'غير متوفر',unknown:'اسأل عن التوفر'}[p.availability]);
   const line=p=>[p.name,p.storage,p.color,p.kind==='used'?'مستعمل':'جديد',p.condition,C.format(C.number(p.price))+' ج.م',availability(p),p.notes].filter(Boolean).join(' · ');
   function groups(items){const g=new Map();items.forEach(p=>{const title=p.section||p.brand||'قائمة الأسعار';if(!g.has(title))g.set(title,[]);g.get(title).push(p);});return g;}

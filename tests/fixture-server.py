@@ -7,12 +7,18 @@ from urllib.parse import urlparse, unquote
 import json,base64,hashlib,argparse
 parser=argparse.ArgumentParser()
 parser.add_argument("--port",type=int,default=8766)
-PORT=parser.parse_args().port
+parser.add_argument('--seed',type=str)
+args=parser.parse_args()
+PORT=args.port
 ROOT=Path(__file__).resolve().parent.parent
 image=next((ROOT/'images/products').glob('*')).relative_to(ROOT).as_posix()
 products=[dict(id=1,cat='new',name='QA baseline phone',brand='King',price='60000',originalPrice='65000',color='Black',colorHex='#111111',stock=3,sku='BLACK',imgs=[image],img=image,variants=[])]
 source=('window.ELKING_PRODUCTS = '+json.dumps(products)+';\nwindow.ELKING_COLLECTIONS = [];\nwindow.ELKING_BRAND = {"whatsapp":"201017955559"};\n').encode()
 files={'products.js':source,'smart-list-data.json':(ROOT/'smart-list-data.json').read_bytes()}
+if args.seed:
+ seed=json.loads(Path(args.seed).read_text())
+ files['products.js']=seed['catalog'].encode()
+ files['smart-list-data.json']=json.dumps(seed['smartList']).encode()
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*a,**kw):super().__init__(*a,directory=str(ROOT),**kw)
  def send(self,data,status=200,ctype='application/json'):

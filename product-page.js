@@ -55,7 +55,7 @@
   const sticky=document.createElement('div');sticky.className='product-contact-bar';sticky.innerHTML='<div><small>الاختيار الحالي</small><b id=stickyPrice></b></div><a id=stickyWa>استفسر واطلب <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-up-left"></use></svg></a>';document.body.append(sticky);
   function apply() {
     const v=selected.view, info=C.price(v), available=C.available(v);
-    $('storage').textContent=[v.storage,v.color].filter(Boolean).join(' · ');
+    $('storage').textContent=[v.storage,v.ram ? v.ram+' RAM' : '',v.color].filter(Boolean).join(' · ');
     sku.textContent=v.sku ? `SKU: ${v.sku}` : '';
     $('price').textContent=C.format(info.current);$('price').nextElementSibling.textContent=info.current===null?'':'ج.م';
     $('originalPrice').textContent=info.original===null?'':C.format(info.original);
@@ -66,7 +66,7 @@
     const url=new URL(location.href);if(selected.key==='base')url.searchParams.delete('variant');else url.searchParams.set('variant',selected.key);history.replaceState(null,'',url);
     if(p.cat==='used'){$('batteryV').textContent=v.battery||'—';$('conditionV').textContent=v.condition||'—';}
     const wa=$('waBtn');wa.textContent=available?'اطلب هذا الاختيار على واتساب':'بلّغني لما يتوفر';
-    wa.href='https://wa.me/'+(window.ELKING_BRAND?.whatsapp || '201017955559')+'?text='+encodeURIComponent([available?'السلام عليكم، عايز':'بلغني عند توفر',p.name,v.color,v.storage,v.sku,info.current!==null?C.format(info.current)+' ج.م':'',url.href].filter(Boolean).join(' · '));
+    wa.href='https://wa.me/'+(window.ELKING_BRAND?.whatsapp || '201017955559')+'?text='+encodeURIComponent([available?'السلام عليكم، عايز':'بلغني عند توفر',p.name,v.color,v.storage,v.ram?v.ram+' RAM':'',v.sku,info.current!==null?C.format(info.current)+' ج.م':'',url.href].filter(Boolean).join(' · '));
     $('variantList').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===selected.key)));
     rebuildGallery();
     $('stickyPrice').textContent=C.format(info.current)+(info.current!==null?' ج.م':'');$('stickyWa').href=wa.href;$('stickyWa').innerHTML=available?'استفسر واطلب <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-up-left"></use></svg>':'اسأل عن التوفر <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-up-left"></use></svg>';
@@ -80,7 +80,7 @@
   }
   if(options.length>1){
     $('variantsBox').classList.remove('hidden');
-    $('variantList').innerHTML=options.map(o=>`<button type="button" data-key="${e(o.key)}" aria-pressed="false" class="p-3 rounded-xl border-2 text-right"><span class="inline-block w-4 h-4 rounded-full border" style="background:${C.hex(o.view.colorHex)}"></span> <span>${e(o.view.color || 'الاختيار الأساسي')} ${e(o.view.storage || '')}</span><small class="block">${C.format(C.price(o.view).current)}${C.price(o.view).current!==null?' ج.م':''}${C.available(o.view)?'':' · غير متوفر'}</small></button>`).join('');
+    $('variantList').innerHTML=options.map(o=>`<button type="button" data-key="${e(o.key)}" aria-pressed="false" class="p-3 rounded-xl border-2 text-right"><span class="inline-block w-4 h-4 rounded-full border" style="background:${C.hex(o.view.colorHex)}"></span> <span>${e(o.view.color || 'الاختيار الأساسي')} ${e(o.view.storage || '')} ${e(o.view.ram?o.view.ram+' RAM':'')}</span><small class="block">${C.format(C.price(o.view).current)}${C.price(o.view).current!==null?' ج.م':''}${C.available(o.view)?'':' · غير متوفر'}</small></button>`).join('');
     $('variantList').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=options.find(o=>o.key===b.dataset.key);apply();});
   }
   apply();

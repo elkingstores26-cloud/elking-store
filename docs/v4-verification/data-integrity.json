@@ -1,0 +1,15 @@
+{
+  "productionCommit": "104419bcf02176c76f4b91f1e49b3cd71a2f0578",
+  "files": {
+    "products.js": {
+      "sha256": "a927e53916e4aeafeffe103d5c35304da7ee37e531795243e00650d2f8a93413",
+      "matchesProductionGit": true,
+      "matchesLive": true
+    },
+    "smart-list-data.json": {
+      "sha256": "0807f8ccf942e53aefc4a3a7c25a7f504479e710ec912f8adef261340b443632",
+      "matchesProductionGit": true,
+      "matchesLive": true
+    }
+  }
+}

@@ -44,9 +44,9 @@
   }
   function options(product) {
     // Keep the base color purchasable: older catalogs store it outside variants[].
-    const variants = (product.variants || []).filter(v => v && (v.color || v.colorHex || v.storage));
+    const variants = (product.variants || []).map((v,i)=>({v,i})).filter(({v}) => v && v.active !== false && (v.color || v.colorHex || v.storage));
     const base = {key:'base', view:resolve(product)};
-    return [base, ...variants.map((v,i) => ({key:text(v.id || `variant-${i}`), view:resolve(product,v)}))];
+    return [base, ...variants.map(({v,i}) => ({key:text(v.id || `variant-${i}`), view:resolve(product,v)}))];
   }
   function summary(product) {
     const all = options(product).map(o=>o.view);

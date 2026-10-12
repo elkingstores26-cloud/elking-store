@@ -81,7 +81,7 @@
   .stock-opt.active .stock-dot { opacity: 1 !important; }
 </style>
 <link rel="stylesheet" href="store.css?v=20261012-audit2" />
-<link rel="stylesheet" href="v3.css?v=20261012-polish"></head>
+<link rel="stylesheet" href="v3.css?v=20261012-polish"><link rel="stylesheet" href="admin-v4.css?v=2d7d77aa49"></head>
 <body class="admin-page bg-cream text-ink">
 
 <!-- TOP BAR -->
@@ -179,7 +179,7 @@
 <details class="quick-entry"><summary>تعبئة سريعة — الأسعار والتوفر</summary>
 <p>عدّل الأسعار والمخزون ثم احفظ. المدخلات تظل محفوظة أثناء التنقل بين الأقسام والبحث، حتى تغلق الصفحة. كل لون له صف مستقل. اضغط اسم المنتج لتعديل الصور والمجموعات.</p>
 <div class="quick-toolbar"><select id="quickCategory" aria-label="قسم التعبئة"><option value="all">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option><option value="acc">إكسسوارات</option></select><input id="quickSearch" type="search" placeholder="ابحث في التعبئة السريعة"/><button id="quickSave" type="button">حفظ التعبئة في المسودة</button><a href="smart-list/" target="_blank">عرض قائمة الأسعار المستقلة <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-left"></use></svg></a></div>
-<div class="quick-scroll"><table><thead><tr><th>المنتج / اللون</th><th>السعر الحالي</th><th>قبل الخصم</th><th>التوفر</th><th>الكمية</th></tr></thead><tbody id="quickRows"></tbody></table></div>
+<div class="quick-scroll"><table><thead><tr><th>المنتج / اللون</th><th>السعر الحالي</th><th>قبل الخصم</th><th>التوفر</th><th>الكمية</th><th>الحالة</th><th>الظهور</th><th>إضافة إلى مجموعة</th></tr></thead><tbody id="quickRows"></tbody></table></div>
 </details>
 <section id="collectionsAdmin" class="mt-8 bg-white rounded-2xl p-5 border border-black/5">
 <h2 class="text-xl font-extrabold">المجموعات</h2><p class="text-sm my-3">احفظ المجموعة ثم انشر الكتالوج. ترتيب المنتجات هنا هو ترتيبها في الموقع.</p>
@@ -369,7 +369,7 @@
           <li>Repository access: <b>Only select repositories</b> — اختار <code class="bg-white px-1.5 rounded num-en">elking-store</code></li>
           <li>Permissions — Repository permissions — <b>Contents</b>: <b>Read and write</b></li>
           <li>اضغط <b>Generate token</b> — انسخ الـ token اللي يبدأ بـ <code class="bg-white px-1.5 rounded">github_pat_...</code></li>
-          <li>الصقه تحت ⬇️</li>
+          <li>الصقه في الحقل أدناه</li>
         </ol>
       </div>
 
@@ -406,8 +406,9 @@
 <div id="toast" role="status" aria-live="polite" class="toast">تم الحفظ</div>
 
 <script src="products.js?v=10"></script>
-<script src="catalog.js?v=20261012-audit2"></script>
-<script src="admin.js?v=20261012-polish"></script>
+<script src="catalog.js?v=f26b802dce"></script>
+<script src="admin-core.js?v=d4ed7b8974"></script><script src="admin-ui.js?v=fce9ada65f"></script>
+<script src="admin.js?v=5dcb9586b8"></script><script src="admin-v4.js?v=634df86ce1"></script>
 
-<script src="smart-list-core.js?v=20261012-polish"></script><script src="smart-list-admin.js?v=20261012-polish"></script></body>
+<script src="smart-list-core.js?v=a88ad06231"></script><script src="smart-list-admin.js?v=271c774db9"></script></body>
 </html>
