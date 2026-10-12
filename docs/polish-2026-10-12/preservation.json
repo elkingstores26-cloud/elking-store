@@ -1,0 +1,11 @@
+{
+  "unchanged": {
+    "products.js": true,
+    "smart-list-data.json": true,
+    "smart-list-core.js": true,
+    "catalog.js": true
+  },
+  "retailPublisherUnchanged": true,
+  "svgSymbols": 25,
+  "validSvgUses": 61
+}

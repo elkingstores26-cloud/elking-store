@@ -10,7 +10,7 @@ for(const name of [...fs.readdirSync('.'), 'smart-list/index.html']) {
  }
  for(const match of html.matchAll(/(?:src|href)="([^"#?]+)(?:[?#][^"]*)?"/g)){
   const url=match[1];if(/^(https?:|tel:|data:|mailto:|\$)/.test(url)||url.includes('${'))continue;
-  if(!fs.existsSync(path.resolve(path.dirname(name),url)))throw new Error(`${name}: missing local asset ${url}`);links++;
+  if(!fs.existsSync(path.resolve(url.startsWith('/')?'.':path.dirname(name),url.replace(/^\//,''))))throw new Error(`${name}: missing local asset ${url}`);links++;
  }
 }
 console.log(`PASS: ${scripts} JavaScript blocks parsed; ${links} local asset/link references exist.`);

@@ -1,0 +1,242 @@
+[
+  {
+    "url": "http://127.0.0.1:8765/",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "url": "http://127.0.0.1:8765/",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "url": "http://127.0.0.1:8765/",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "url": "http://127.0.0.1:8765/",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "url": "http://127.0.0.1:8765/",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "url": "http://127.0.0.1:8765/",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "url": "http://127.0.0.1:8765/",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "url": "http://127.0.0.1:8765/",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "url": "http://127.0.0.1:8765/new.html",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "url": "http://127.0.0.1:8765/new.html",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "url": "http://127.0.0.1:8765/new.html",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "url": "http://127.0.0.1:8765/new.html",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "url": "http://127.0.0.1:8765/new.html",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "url": "http://127.0.0.1:8765/new.html",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "url": "http://127.0.0.1:8765/new.html",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "url": "http://127.0.0.1:8765/new.html",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "url": "http://127.0.0.1:8765/product.html?id=543",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "url": "http://127.0.0.1:8765/product.html?id=543",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "url": "http://127.0.0.1:8765/product.html?id=543",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "url": "http://127.0.0.1:8765/product.html?id=543",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "url": "http://127.0.0.1:8765/product.html?id=543",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "url": "http://127.0.0.1:8765/product.html?id=543",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "url": "http://127.0.0.1:8765/product.html?id=543",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "url": "http://127.0.0.1:8765/product.html?id=543",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "url": "http://127.0.0.1:8768/smart-list/",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "url": "http://127.0.0.1:8768/smart-list/",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "url": "http://127.0.0.1:8768/smart-list/",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "url": "http://127.0.0.1:8768/smart-list/",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "url": "http://127.0.0.1:8768/smart-list/",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "url": "http://127.0.0.1:8768/smart-list/",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "url": "http://127.0.0.1:8768/smart-list/",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "url": "http://127.0.0.1:8768/smart-list/",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  },
+  {
+    "url": "http://127.0.0.1:8768/admin.html",
+    "target": 320,
+    "scroll": 320,
+    "width": 320
+  },
+  {
+    "url": "http://127.0.0.1:8768/admin.html",
+    "target": 360,
+    "scroll": 360,
+    "width": 360
+  },
+  {
+    "url": "http://127.0.0.1:8768/admin.html",
+    "target": 375,
+    "scroll": 375,
+    "width": 375
+  },
+  {
+    "url": "http://127.0.0.1:8768/admin.html",
+    "target": 390,
+    "scroll": 390,
+    "width": 390
+  },
+  {
+    "url": "http://127.0.0.1:8768/admin.html",
+    "target": 430,
+    "scroll": 430,
+    "width": 430
+  },
+  {
+    "url": "http://127.0.0.1:8768/admin.html",
+    "target": 768,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "url": "http://127.0.0.1:8768/admin.html",
+    "target": 1024,
+    "scroll": 1024,
+    "width": 1024
+  },
+  {
+    "url": "http://127.0.0.1:8768/admin.html",
+    "target": 1440,
+    "scroll": 1440,
+    "width": 1440
+  }
+]

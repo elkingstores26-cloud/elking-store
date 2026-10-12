@@ -173,7 +173,7 @@
     const img = (r.imgs && r.imgs[0]) || r.img || '';
     const catLabels = { new:'جديد', used:'مستعمل', acc:'إكسسوار' };
     tr.innerHTML = `
-      <td class="px-3 py-3 text-center"><span class="row-handle" title="اسحب لتغيير الترتيب">⋮⋮</span></td>
+      <td class="px-3 py-3 text-center"><span class="row-handle" title="اسحب لتغيير الترتيب"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#grip-vertical"></use></svg></span></td>
       <td class="px-3 py-3">
         <div class="w-12 h-12 rounded-lg bg-cream border border-black/10 overflow-hidden flex items-center justify-center">
           ${img ? `<img src="${escHtml(C.safeImage(img))}" class="w-full h-full object-cover" alt=""/>` : `<svg class="w-5 h-5 text-black/25" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4-4a3 3 0 014.24 0L16 16m-2-2l1.5-1.5a3 3 0 014.24 0L21 14M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`}
@@ -181,7 +181,7 @@
       </td>
       <td class="px-3 py-3">
         <span class="cat-pill cat-${r.cat}">${catLabels[r.cat]||'—'}</span>
-        ${r.featured ? '<span class="cat-pill bg-yellow-100 text-yellow-700 mt-1 inline-block" title="عروض اليوم">⭐ عرض</span>' : ''}
+        ${r.featured ? '<span class="cat-pill bg-yellow-100 text-yellow-700 mt-1 inline-block" title="عروض اليوم"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#star"></use></svg> عرض</span>' : ''}
       </td>
       <td class="px-3 py-3">
         <div class="font-extrabold text-[14px] truncate">${escHtml(r.name)||'<span class="text-black/30 italic">بدون اسم</span>'}</div>
@@ -258,7 +258,7 @@
         <div class="relative w-16 h-16 rounded-lg border border-black/10 overflow-hidden bg-white shrink-0" data-variant-img-cell="${i}-${j}">
           <img src="${escHtml(C.safeImage(src))}" class="w-full h-full object-cover" alt=""/>
           <button type="button" data-vimg-main="${i}-${j}" class="absolute bottom-0 bg-white text-[9px]">رئيسية</button>
-          <button type="button" data-vimg-del="${i}-${j}" class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-black/70 text-white text-[12px] leading-none font-extrabold flex items-center justify-center hover:bg-red-600">×</button>
+          <button type="button" aria-label="حذف صورة اللون" data-vimg-del="${i}-${j}" class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-black/70 text-white text-[12px] leading-none font-extrabold flex items-center justify-center hover:bg-red-600"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button>
         </div>
       `).join('');
       return `
@@ -268,13 +268,13 @@
             <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold/20 text-gold-dark num-en">${i+1}</span>
             <span>اللون رقم ${i+1}</span>
           </div>
-          <button type="button" data-vd="${i}" class="text-red-500 hover:bg-red-50 rounded-lg w-8 h-8 flex items-center justify-center font-extrabold text-lg" title="حذف اللون">×</button>
+          <button type="button" data-vd="${i}" class="text-red-500 hover:bg-red-50 rounded-lg w-8 h-8 flex items-center justify-center font-extrabold text-lg" title="حذف اللون"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button>
         </div>
 
         <p class="text-xs">${C.number(v.stock)===0?'المخزون صفر: سيظهر هذا اللون غير متوفر حتى تزيد الكمية.':'حدد التوفر والسعر وصور هذا اللون بشكل مستقل.'}</p>
         <!-- Color row -->
         <div class="grid grid-cols-[auto_1fr] gap-2 items-center">
-          <label class="text-[11px] font-bold text-black/55">🎨 اللون</label>
+          <label class="text-[11px] font-bold text-black/55"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#palette"></use></svg> اللون</label>
           <div class="flex items-center gap-2">
             <input type="color" data-vk="colorHex" data-vi="${i}" value="${C.hex(v.colorHex)}" class="w-11 h-10 shrink-0 cursor-pointer" style="border:1px solid rgba(0,0,0,0.1);border-radius:8px;background:transparent;padding:2px;"/>
             <input type="text" data-vk="color" data-vi="${i}" value="${(v.color||'').replace(/"/g,'&quot;')}" placeholder="اسم اللون مثلاً: أسود / Natural Titanium" class="flex-1 min-w-0 bg-white border border-black/10 rounded-lg px-3 py-2 text-[13px]"/>
@@ -283,7 +283,7 @@
 
         <!-- Price row -->
         <div class="grid grid-cols-[auto_1fr] gap-2 items-center">
-          <label class="text-[11px] font-bold text-black/55">💰 السعر</label>
+          <label class="text-[11px] font-bold text-black/55"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#banknote"></use></svg> السعر</label>
           <div class="flex items-center gap-2">
             <input type="text" inputmode="numeric" data-vk="price" data-vi="${i}" value="${String(v.price ?? '').replace(/"/g,'&quot;')}" placeholder="مثلاً: 100,000 (لو فاضي يستخدم سعر المنتج الرئيسي)" class="flex-1 min-w-0 num-en bg-white border-2 border-gold/30 focus:border-gold rounded-lg px-3 py-2 text-[14px] font-bold"/>
             <span class="text-[12px] font-bold text-black/40 shrink-0">ج.م</span>
@@ -292,7 +292,7 @@
 
         <!-- Original price row (optional) -->
         <div class="grid grid-cols-[auto_1fr] gap-2 items-center">
-          <label class="text-[11px] font-bold text-black/55">🏷️ قبل الخصم</label>
+          <label class="text-[11px] font-bold text-black/55"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#tag"></use></svg> قبل الخصم</label>
           <div class="flex items-center gap-2">
             <input type="text" inputmode="numeric" data-vk="originalPrice" data-vi="${i}" value="${String(v.originalPrice ?? '').replace(/"/g,'&quot;')}" placeholder="اختياري — لإظهار شارة خصم" class="flex-1 min-w-0 num-en bg-white border border-black/10 rounded-lg px-3 py-2 text-[13px]"/>
             <span class="text-[12px] font-bold text-black/40 shrink-0">ج.م</span>
@@ -307,7 +307,7 @@
         </div>
         <label class="block text-xs">عند عدم رفع صور<select data-vk="useBaseImages" data-vi="${i}" class="w-full border rounded p-2"><option value="0" ${v.useBaseImages===false?'selected':''}>عرض «الصور قريباً»</option><option value="1" ${v.useBaseImages!==false?'selected':''}>استخدام صور اللون الأساسي</option></select></label>
         <div>
-          <label class="text-[11px] font-bold text-black/55 mb-1.5 block">🖼️ صور خاصة باللون ده <span class="text-black/35 font-normal">(السلايدر الخاص بهذا اللون)</span></label>
+          <label class="text-[11px] font-bold text-black/55 mb-1.5 block"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#image"></use></svg> صور خاصة باللون ده <span class="text-black/35 font-normal">(السلايدر الخاص بهذا اللون)</span></label>
           <div class="flex items-center gap-2 flex-wrap">
             ${imgsHtml}
             <label class="w-16 h-16 rounded-lg border-2 border-dashed border-black/15 hover:border-gold hover:bg-gold/5 flex flex-col items-center justify-center cursor-pointer text-black/40 text-[10px] font-bold transition shrink-0" title="ضيف صور للون ده">
@@ -468,7 +468,7 @@
       <div class="img-cell" draggable="true" data-i="${i}">
         <img src="${escHtml(C.safeImage(src))}" alt=""/>
         ${i === 0 ? '<span class="first">رئيسية</span>' : `<button type="button" class="first" data-main="${i}">اجعلها الرئيسية</button>`}
-        <span class="x" data-del="${i}" title="حذف">×</span>
+        <button type="button" class="x" data-del="${i}" aria-label="حذف الصورة" title="حذف"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button>
       </div>
     `).join('') + addLabel;
     grid.querySelectorAll('[data-main]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();draftImgs.unshift(draftImgs.splice(Number(b.dataset.main),1)[0]);renderImgGrid();});
@@ -515,19 +515,19 @@
             }
           }
           if (urls.length === 0) {
-            toast('❌ فشل قراءة الصور — تأكد إنها JPG أو PNG');
+            toast('فشل قراءة الصور — تأكد إنها JPG أو PNG');
           } else {
             if(editing!==imageOwner) return;
             draftImgs = draftImgs.concat(urls);
             renderImgGrid();
             const skipped = files.length - urls.length;
             toast(skipped > 0
-              ? `✅ ${urls.length} صورة (${skipped} فشلت)`
-              : `✅ تم رفع ${urls.length} صورة`);
+              ? `${urls.length} صورة (${skipped} فشلت)`
+              : `تم رفع ${urls.length} صورة`);
           }
         } catch (e) {
           console.error(e);
-          toast('❌ فشل رفع الصور');
+          toast('فشل رفع الصور');
         } finally {uploadsPending--;}
         addInput.value = '';
       });
@@ -674,7 +674,7 @@
     return typeof s === 'string' && s.startsWith('data:image/');
   }
 
-  // Stable filename based on content fingerprint — same image content → same filename,
+  // Stable filename based on content fingerprint — same image content gives the same filename,
   // so re-publishing without changes is a no-op upload-wise.
   async function imageFilenameFor(dataUrl, productId, slot) {
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(dataUrl));
@@ -819,7 +819,7 @@
 
   // ===== Reload from live site =====
   document.getElementById('reloadBtn').addEventListener('click', async () => {
-    if (!confirm('تحميل آخر نسخة من الموقع لايف؟ ⚠️ كل التعديلات اللي معملتش "نشر" هتنمسح.')) return;
+    if (!confirm('تحميل آخر نسخة من الموقع لايف؟ كل التعديلات اللي معملتش "نشر" هتنمسح.')) return;
     const btn = document.getElementById('reloadBtn');
     const orig = btn.innerHTML;
     btn.innerHTML = '⏳ بنحمّل…';
@@ -829,9 +829,9 @@
       nextId=rows.reduce((max,r)=>Math.max(max,Number(r.id)||0),0)+1;
       if(!persist(false)) return;collectionDrafts.clear();quickEdits.clear();renderCollections();
       renderTable();
-      toast(`✅ اتحمّل ${rows.length} منتج من الموقع`);
+      toast(`اتحمّل ${rows.length} منتج من الموقع`);
     } catch (e) {
-      alert('❌ فشل التحميل: ' + e.message);
+      alert('فشل التحميل: ' + e.message);
     } finally {
       btn.innerHTML = orig;
     }
@@ -841,7 +841,7 @@
   if (location.protocol === 'file:') {
     setTimeout(() => {
       const w = document.getElementById('saveStatus');
-      if (w) w.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span><span class="text-red-700 font-bold">⚠️ أنت بتفتح الملف من جهازك — يفضّل تستخدم elking-store.com/admin.html عشان البيانات تتحفظ صح</span>';
+      if (w) w.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span><span class="text-red-700 font-bold">أنت بتفتح الملف من جهازك — يفضّل تستخدم elking-store.com/admin.html عشان البيانات تتحفظ صح</span>';
     }, 100);
   }
 
@@ -903,7 +903,7 @@
       if(j.permissions?.push===false)showStatus(false, 'الاتصال يعمل للقراءة فقط. يلزم إذن كتابة على المستودع و Contents: Read and write للنشر.');
       else showStatus(true, `تم التحقق من القراءة — ${j.full_name}. لا يُثبت هذا الاختبار صلاحية النشر.`);
     } catch (e) {
-      showStatus(false, '❌ فشل: ' + e.message);
+      showStatus(false, 'فشل: ' + e.message);
     }
   });
 
@@ -952,9 +952,9 @@
       <button data-remove-image type="button">إزالة الصورة</button>
       <label>بحث المنتجات<input data-csearch type="search" placeholder="اسم المنتج أو كوده"/></label>
       <div class="collection-products">${rows.map(p=>`<label data-product-label="${escHtml((p.name+' '+p.id).toLowerCase())}"><input type="checkbox" data-cproduct="${escHtml(p.id)}" ${(c.productIds || []).map(String).includes(String(p.id))?'checked':''}/> ${escHtml(p.name || 'مسودة بدون اسم')} (${escHtml(p.id)})</label>`).join('')}</div>
-      <p class="text-sm mt-3">ترتيب المنتجات المحددة</p><ol class="collection-order">${(c.productIds || []).map(id=>{const p=rows.find(p=>String(p.id)===String(id));return `<li class="my-2">${escHtml(p?.name || id)} <button type="button" data-up="${escHtml(id)}" aria-label="تحريك المنتج لأعلى">↑</button> <button type="button" data-down="${escHtml(id)}" aria-label="تحريك المنتج لأسفل">↓</button></li>`;}).join('')}</ol>
+      <p class="text-sm mt-3">ترتيب المنتجات المحددة</p><ol class="collection-order">${(c.productIds || []).map(id=>{const p=rows.find(p=>String(p.id)===String(id));return `<li class="my-2">${escHtml(p?.name || id)} <button type="button" data-up="${escHtml(id)}" aria-label="تحريك المنتج لأعلى"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-up"></use></svg></button> <button type="button" data-down="${escHtml(id)}" aria-label="تحريك المنتج لأسفل"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-down"></use></svg></button></li>`;}).join('')}</ol>
       <button data-save-collection type="button">حفظ المجموعة${collectionDrafts.has(c.id)?' · تغييرات غير محفوظة':''}</button>
-      <a href="collections.html?slug=${encodeURIComponent(c.slug)}" class="text-sm">عرض المنشور ←</a>
+      <a href="collections.html?slug=${encodeURIComponent(c.slug)}" class="text-sm">عرض المنشور <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-left"></use></svg></a>
     </details>`).join('');
     host.querySelectorAll('[data-cid]').forEach(box=>{
       const original=collections.find(c=>c.id===box.dataset.cid);
@@ -962,7 +962,7 @@
       const remember=()=>{collectionDrafts.set(draft.id,draft);box.querySelector('[data-save-collection]').textContent='حفظ المجموعة · تغييرات غير محفوظة';};
       const order=box.querySelector('.collection-order');
       function renderOrder(){
-        order.innerHTML=(draft.productIds || []).map(id=>`<li class="my-2">${escHtml(rows.find(p=>String(p.id)===String(id))?.name || id)} <button type="button" data-up="${escHtml(id)}" aria-label="تحريك المنتج لأعلى">↑</button> <button type="button" data-down="${escHtml(id)}" aria-label="تحريك المنتج لأسفل">↓</button></li>`).join('');
+        order.innerHTML=(draft.productIds || []).map(id=>`<li class="my-2">${escHtml(rows.find(p=>String(p.id)===String(id))?.name || id)} <button type="button" data-up="${escHtml(id)}" aria-label="تحريك المنتج لأعلى"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-up"></use></svg></button> <button type="button" data-down="${escHtml(id)}" aria-label="تحريك المنتج لأسفل"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-down"></use></svg></button></li>`).join('');
       }
       box.querySelectorAll('[data-cfield]').forEach(input=>input.oninput=()=>{draft[input.dataset.cfield]=input.type==='checkbox'?input.checked:input.value.trim();remember();});
       box.querySelector('[data-csearch]').oninput=ev=>box.querySelectorAll('[data-product-label]').forEach(label=>label.hidden=!label.dataset.productLabel.includes(ev.target.value.toLowerCase()));

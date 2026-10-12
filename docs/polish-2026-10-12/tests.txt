@@ -1,0 +1,45 @@
+✔ Arabic prices, decimals, missing and malformed values (25.431334ms)
+✔ Discount belongs to selected color, never sibling or parent with independent price (1.20825ms)
+✔ Stock, zero stock, SKU and storage use selected variant (0.875ms)
+✔ Missing variant images revert to base gallery, and empty gallery remains empty (0.742583ms)
+✔ Independent salePrice is supported and invalid discounts never render (0.125125ms)
+✔ Starting price is calculated from available options (0.285791ms)
+✔ Collection relation preserves order and excludes drafts, missing ids and duplicates (0.243875ms)
+✔ Validation catches duplicate slugs and broken relationships (0.473875ms)
+✔ Serialization round trip includes variants, stock, images and collections (0.849042ms)
+✔ Production catalog remains readable without schema migration (1.533083ms)
+✔ Output escaping and unsafe image URLs (0.525875ms)
+✔ Unknown price is a contact quote, never a zero offer (0.350875ms)
+✔ New color gallery must not silently borrow a different color (0.112667ms)
+✔ Independent availability and stock preserve unavailable base color (0.150041ms)
+✔ Price sorting keeps quote-only products last in both directions (0.59975ms)
+✔ Independent list retains separate color prices and explicit availability (31.722291ms)
+✔ Smart and Classic search/copy use the same independent selection (0.784708ms)
+✔ Shared category cards escape used condition and product URL identifiers (33.001958ms)
+✔ Discovery matches variant fields, and range/storage/stock must match the same option (0.816708ms)
+✔ Card starting price links directly to that variant (1.9185ms)
+✔ Verified publish reads baseline, commits once, and reads back (12.44525ms)
+✔ Remote catalog changes block publication before PUT (1.902042ms)
+✔ 409 conflicts are not retried with a newer SHA (2.058875ms)
+✔ Authentication/read failures cannot overwrite catalog (1.311542ms)
+✔ Verification mismatch is reported, not presented as success (2.594125ms)
+✔ Double-click produces only one publication (1.391625ms)
+✔ Unsaved collection or quick-entry changes block publication before any API call (3.796959ms)
+✔ Quick edits survive filter rendering and save the correct color only (17.504708ms)
+✔ Invalid price never mutates saved rows; failed persistence preserves pending edits (3.786375ms)
+✔ Deleted color cannot redirect pending edits to a sibling (1.913917ms)
+✔ Smart List publication writes only independent file, timestamp and readback; retail untouched (6.617125ms)
+✔ Smart List stale baseline blocks writes (2.435ms)
+✔ Smart List conflicts and permission denial preserve draft and are not retried (8.852875ms)
+✔ Smart List read failure and readback mismatch cannot report success (0.445208ms)
+✔ Smart List validation rejects missing names, duplicate ids, invalid prices, stock and timestamps (0.567125ms)
+✔ Smart List is neutral, noindex, absent from retail navigation and sitemap, with independent source (1.80025ms)
+✔ Inquiry preserves selected details and relevant link (13.575709ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.412917

@@ -81,7 +81,7 @@
   .stock-opt.active .stock-dot { opacity: 1 !important; }
 </style>
 <link rel="stylesheet" href="store.css?v=20261012-audit2" />
-<link rel="stylesheet" href="v3.css?v=20261012-v3"></head>
+<link rel="stylesheet" href="v3.css?v=20261012-polish"></head>
 <body class="admin-page bg-cream text-ink">
 
 <!-- TOP BAR -->
@@ -171,14 +171,14 @@
       </table>
     </div>
     <div id="empty" class="hidden text-center py-16 text-black/45">
-      <div class="text-3xl mb-2">📋</div>
+      <div class="text-3xl mb-2"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#clipboard-list"></use></svg></div>
       <div class="text-sm">مفيش منتجات هنا. اضغط "منتج جديد" عشان تبدأ.</div>
     </div>
   </div>
 
 <details class="quick-entry"><summary>تعبئة سريعة — الأسعار والتوفر</summary>
 <p>عدّل الأسعار والمخزون ثم احفظ. المدخلات تظل محفوظة أثناء التنقل بين الأقسام والبحث، حتى تغلق الصفحة. كل لون له صف مستقل. اضغط اسم المنتج لتعديل الصور والمجموعات.</p>
-<div class="quick-toolbar"><select id="quickCategory" aria-label="قسم التعبئة"><option value="all">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option><option value="acc">إكسسوارات</option></select><input id="quickSearch" type="search" placeholder="ابحث في التعبئة السريعة"/><button id="quickSave" type="button">حفظ التعبئة في المسودة</button><a href="smart-list/" target="_blank">عرض قائمة الأسعار المستقلة ←</a></div>
+<div class="quick-toolbar"><select id="quickCategory" aria-label="قسم التعبئة"><option value="all">الكل</option><option value="new">جديد</option><option value="used">مستعمل</option><option value="acc">إكسسوارات</option></select><input id="quickSearch" type="search" placeholder="ابحث في التعبئة السريعة"/><button id="quickSave" type="button">حفظ التعبئة في المسودة</button><a href="smart-list/" target="_blank">عرض قائمة الأسعار المستقلة <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-left"></use></svg></a></div>
 <div class="quick-scroll"><table><thead><tr><th>المنتج / اللون</th><th>السعر الحالي</th><th>قبل الخصم</th><th>التوفر</th><th>الكمية</th></tr></thead><tbody id="quickRows"></tbody></table></div>
 </details>
 <section id="collectionsAdmin" class="mt-8 bg-white rounded-2xl p-5 border border-black/5">
@@ -285,26 +285,26 @@
       <div class="field">
         <label class="flex items-center gap-2.5 cursor-pointer p-3 bg-gold/10 border-2 border-gold/30 hover:border-gold rounded-xl transition" style="display:flex;">
           <input id="m_featured" type="checkbox" class="w-5 h-5 cursor-pointer accent-yellow-500" style="width:20px;height:20px;"/>
-          <span class="flex-1 font-extrabold text-[14px] text-gold-dark">⭐ إظهار في "عروض اليوم" بالصفحة الرئيسية</span>
+          <span class="flex-1 font-extrabold text-[14px] text-gold-dark"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#star"></use></svg> إظهار في "عروض اليوم" بالصفحة الرئيسية</span>
         </label>
         <div class="text-[11px] text-black/40 mt-1">المنتجات المختارة بتظهر في قسم "عروض اليوم" أول ما حد يفتح الموقع.</div>
       </div>
 
       <!-- STOCK STATUS -->
       <div class="field">
-        <label class="text-[12px] font-bold text-black/65 mb-2 block">📦 حالة التوفر</label>
+        <label class="text-[12px] font-bold text-black/65 mb-2 block"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#package"></use></svg> حالة التوفر</label>
         <div class="grid grid-cols-2 gap-2" id="m_stockToggle">
           <label class="cursor-pointer p-3 rounded-xl border-2 transition flex items-center gap-2 stock-opt" data-stock="1">
             <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center stock-radio">
               <span class="w-2.5 h-2.5 rounded-full bg-current opacity-0 stock-dot"></span>
             </span>
-            <span class="flex-1 font-extrabold text-[13.5px]">✅ متوفر</span>
+            <span class="flex-1 font-extrabold text-[13.5px]"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#check"></use></svg> متوفر</span>
           </label>
           <label class="cursor-pointer p-3 rounded-xl border-2 transition flex items-center gap-2 stock-opt" data-stock="0">
             <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center stock-radio">
               <span class="w-2.5 h-2.5 rounded-full bg-current opacity-0 stock-dot"></span>
             </span>
-            <span class="flex-1 font-extrabold text-[13.5px]">❌ غير متوفر</span>
+            <span class="flex-1 font-extrabold text-[13.5px]"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#circle-x"></use></svg> غير متوفر</span>
           </label>
         </div>
         <input id="m_inStock" type="hidden" value="1"/>
@@ -323,7 +323,7 @@
       <div class="field">
         <label class="flex items-center justify-between">
           <span>ألوان متعددة بأسعار مختلفة <span class="text-black/40 text-[11px] font-normal">(اختياري)</span></span>
-          <button type="button" id="m_addVariant" class="text-[12px] font-extrabold bg-gold/15 hover:bg-gold/25 text-gold-dark px-3 py-1.5 rounded-full">+ ضيف لون</button>
+          <button type="button" id="m_addVariant" class="text-[12px] font-extrabold bg-gold/15 hover:bg-gold/25 text-gold-dark px-3 py-1.5 rounded-full"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#plus"></use></svg> ضيف لون</button>
         </label>
         <div class="grid grid-cols-2 gap-3 my-4">
 <label>SKU<input id="m_sku" type="text" class="w-full border rounded-lg p-2" /></label>
@@ -360,15 +360,15 @@
     </header>
     <div class="modal-body">
       <div class="bg-gold/10 border border-gold/30 rounded-xl p-4 mb-5 text-[13px] leading-relaxed">
-        <div class="font-extrabold text-gold-dark mb-2">📌 إزاي تجيب الـ Token؟</div>
+        <div class="font-extrabold text-gold-dark mb-2"><svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#pin"></use></svg> إزاي تجيب الـ Token؟</div>
         <ol class="list-decimal list-inside space-y-1 text-black/75">
           <li>افتح: <a href="https://github.com/settings/tokens?type=beta" target="_blank" class="text-gold-dark underline font-bold">github.com/settings/tokens?type=beta</a></li>
           <li>اضغط <b>Generate new token</b></li>
           <li>الاسم: <code class="bg-white px-1.5 rounded">El King Admin</code></li>
           <li>Expiration: <b>No expiration</b> (أو زي ما تحب)</li>
-          <li>Repository access: <b>Only select repositories</b> → اختار <code class="bg-white px-1.5 rounded num-en">elking-store</code></li>
-          <li>Permissions → Repository permissions → <b>Contents</b>: <b>Read and write</b></li>
-          <li>اضغط <b>Generate token</b> ← انسخ الـ token اللي يبدأ بـ <code class="bg-white px-1.5 rounded">github_pat_...</code></li>
+          <li>Repository access: <b>Only select repositories</b> — اختار <code class="bg-white px-1.5 rounded num-en">elking-store</code></li>
+          <li>Permissions — Repository permissions — <b>Contents</b>: <b>Read and write</b></li>
+          <li>اضغط <b>Generate token</b> — انسخ الـ token اللي يبدأ بـ <code class="bg-white px-1.5 rounded">github_pat_...</code></li>
           <li>الصقه تحت ⬇️</li>
         </ol>
       </div>
@@ -403,11 +403,11 @@
   </div>
 </div>
 
-<div id="toast" role="status" aria-live="polite" class="toast">تم الحفظ ✓</div>
+<div id="toast" role="status" aria-live="polite" class="toast">تم الحفظ</div>
 
 <script src="products.js?v=10"></script>
 <script src="catalog.js?v=20261012-audit2"></script>
-<script src="admin.js?v=20261012-v3"></script>
+<script src="admin.js?v=20261012-polish"></script>
 
-<script src="smart-list-core.js?v=20261012-v3"></script><script src="smart-list-admin.js?v=20261012-v3"></script></body>
+<script src="smart-list-core.js?v=20261012-polish"></script><script src="smart-list-admin.js?v=20261012-polish"></script></body>
 </html>

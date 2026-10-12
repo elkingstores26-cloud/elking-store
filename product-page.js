@@ -5,7 +5,7 @@
   const p=(window.ELKING_PRODUCTS || []).find(p=>String(p.id)===params.get('id') && C.visible(p));
   if (!p) {
     document.title='المنتج غير موجود — الكينج ستور';
-    document.querySelector('main').innerHTML='<h1 class="text-3xl font-bold">المنتج غير موجود أو غير منشور</h1><a href="new.html" class="block mt-6">تصفح المنتجات ←</a>';
+    document.querySelector('main').innerHTML='<h1 class="text-3xl font-bold">المنتج غير موجود أو غير منشور</h1><a href="new.html" class="block mt-6">تصفح المنتجات <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-left"></use></svg></a>';
     return;
   }
   const labels={new:'جديد',used:'مستعمل',acc:'إكسسوارات'}, links={new:'new.html',used:'used.html',acc:'accessories.html'};
@@ -21,7 +21,7 @@
   const hero=$('hero'), thumbs=$('thumbs'), options=C.options(p);
   let selected=options.find(o=>o.key===params.get('variant')) || options[0], gallery=[], active=0;
   const counter=document.createElement('span');counter.className='gallery-counter';counter.dir='ltr';counter.setAttribute('aria-live','polite');hero.parentElement.append(counter);
-  const zoom=document.createElement('dialog');zoom.id='imageZoom';zoom.innerHTML='<button type="button" aria-label="إغلاق الصورة">إغلاق ×</button><img alt=""/>';document.body.append(zoom);
+  const zoom=document.createElement('dialog');zoom.id='imageZoom';zoom.innerHTML='<button type="button" aria-label="إغلاق الصورة">إغلاق <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button><img alt=""/>';document.body.append(zoom);
   zoom.querySelector('button').onclick=()=>zoom.close();
   zoom.addEventListener('click',ev=>{if(ev.target===zoom)zoom.close();});
   hero.tabIndex=0;hero.setAttribute('role','button');hero.setAttribute('aria-label','تكبير صورة المنتج');
@@ -52,7 +52,7 @@
   document.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;if(ev.key==='ArrowLeft')setImage(active+1);if(ev.key==='ArrowRight')setImage(active-1);});
   const sku=document.createElement('p');sku.id='skuLine';$('storage').after(sku);
   const ld=document.createElement('script');ld.type='application/ld+json';document.head.append(ld);
-  const sticky=document.createElement('div');sticky.className='product-contact-bar';sticky.innerHTML='<div><small>الاختيار الحالي</small><b id=stickyPrice></b></div><a id=stickyWa>استفسر واطلب ↗</a>';document.body.append(sticky);
+  const sticky=document.createElement('div');sticky.className='product-contact-bar';sticky.innerHTML='<div><small>الاختيار الحالي</small><b id=stickyPrice></b></div><a id=stickyWa>استفسر واطلب <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-up-left"></use></svg></a>';document.body.append(sticky);
   function apply() {
     const v=selected.view, info=C.price(v), available=C.available(v);
     $('storage').textContent=[v.storage,v.color].filter(Boolean).join(' · ');
@@ -69,7 +69,7 @@
     wa.href='https://wa.me/'+(window.ELKING_BRAND?.whatsapp || '201017955559')+'?text='+encodeURIComponent([available?'السلام عليكم، عايز':'بلغني عند توفر',p.name,v.color,v.storage,v.sku,info.current!==null?C.format(info.current)+' ج.م':'',url.href].filter(Boolean).join(' · '));
     $('variantList').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===selected.key)));
     rebuildGallery();
-    $('stickyPrice').textContent=C.format(info.current)+(info.current!==null?' ج.م':'');$('stickyWa').href=wa.href;$('stickyWa').textContent=available?'استفسر واطلب ↗':'اسأل عن التوفر ↗';
+    $('stickyPrice').textContent=C.format(info.current)+(info.current!==null?' ج.م':'');$('stickyWa').href=wa.href;$('stickyWa').innerHTML=available?'استفسر واطلب <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-up-left"></use></svg>':'اسأل عن التوفر <svg class="king-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow-up-left"></use></svg>';
 
     const schema={'@context':'https://schema.org','@type':'Product',name:p.name,description:p.description || p.name,image:gallery.map(s=>new URL(s,location.href).href),sku:v.sku || String(p.id),brand:{'@type':'Brand',name:p.brand || ''}};
     if(info.current!==null) schema.offers={'@type':'Offer',url:url.href,priceCurrency:'EGP',price:info.current,availability:'https://schema.org/'+(available?'InStock':'OutOfStock')};
