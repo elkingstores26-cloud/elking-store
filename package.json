@@ -1,0 +1,5 @@
+{
+  "name": "king-store", "version": "2.0.0", "private": true,
+  "description": "Existing static King Store storefront and GitHub catalog dashboard",
+  "scripts": {"test":"node --test tests/*.test.js", "lint":"node tests/check.js", "build":"node tests/check.js", "serve":"python3 -m http.server 8765 --bind 127.0.0.1"}
+}
